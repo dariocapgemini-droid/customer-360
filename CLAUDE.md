@@ -25,6 +25,8 @@ trattoria, fresh pasta, regional Italian · **just opening** (no history at simu
 
 ## Hard rules
 - **Everything is fictional.** Invent names for people and companies; never use real persons, real businesses' data, or real reviews.
+- **The repo is PUBLIC (since 2026-12-19).** No real personal data of the owner or anyone else: no real names, emails, employer details,
+  workspace URLs, account or org IDs. Fictional data only. Check diffs for this before every commit.
 - **No secrets in the repo.** Tokens/hosts go in `~/.databrickscfg` or env vars, never committed.
 - **Verify before relying on a Databricks feature.** Check current docs, then update `docs/platform-notes.md` with the date verified.
 - **Business docs are co-authored.** Mark assumptions `TODO(owner)`; never set `status: confirmed` without explicit owner approval.
