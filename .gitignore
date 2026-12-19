@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Databricks
+.databricks/
+.databrickscfg
+
+# Secrets & local
+.env
+.env.*
+*.pem
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Generated outputs (mock data and rendered docs are reproducible)
+out/
+data/generated/
+business/_rendered/
+
+# OS / editors
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

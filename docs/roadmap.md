@@ -1,0 +1,43 @@
+# Roadmap (living document)
+
+Duration ≈ 1 year. Phases 0–6 on **Databricks Free Edition**; 7–8 on the owner's **Azure Databricks** (budget ≈500 SEK/month).
+Each phase pairs a **business story beat** (what happens in the restaurant) with **tech learning goals**.
+Update status, dates and the decision log as we go. Use `/new-phase` to start or close a phase.
+
+| # | Phase | Business story | Tech learning goals | Platform | Status |
+|---|---|---|---|---|---|
+| — | Setup | Owner writes down the concept, menu, suppliers, staff | Repo, CLAUDE.md, skills, ADRs, business context docs | local | **in progress** |
+| 0 | Excel → first catalog | Restaurant opens; POS, booking tool and the owner's Excel | UC catalog/schemas/volumes, first tables, Declarative Automation Bundle, scheduled Job, living simulation (4 runs/day) | Free | planned |
+| 1 | Lakehouse layers | Owner wants reliable daily numbers (Z-report vs bookings) | Bronze/silver/gold, Auto Loader, Lakeflow declarative pipelines, expectations | Free | planned |
+| 2 | Unstructured files | Invoices (PDF), menus, emails, reviews pile up | Volumes, document parsing (`ai_parse_document` etc.), text in tables | Free | planned |
+| 3 | Ask the data | "How did last week go?" without SQL | Genie spaces, Unity Ontology (ex Genie Ontology), metric views | Free | planned |
+| 4 | Agents | Assistant for allergen questions, supplier issues, review replies | Agent Bricks / agent frameworks (check Free Edition limits), evaluation | Free* | planned |
+| 5 | Customer 360 | Know the regulars: loyalty, preferences, no-shows | Identity resolution across POS/booking/reviews, Databricks Customer 360 | Free* | planned |
+| 6 | Data products & growth | Second site + jarred sauce deli line (retail/CPG) | Data products, data contracts, multi-site modelling, product/SKU data | Free | planned |
+| 7 | Knowledge graphs | Supplier ↔ ingredient ↔ dish ↔ guest relations | Neo4j + Databricks, graph modelling | Azure | planned |
+| 8 | Extensions | Supply chain (deli line distribution), then telco lens | Cross-industry modelling, reuse of data products | Azure | planned |
+
+\* Feature availability on Free Edition to be verified — see [platform-notes.md](platform-notes.md).
+
+Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code when available, bundles for everything deployable, AI-assisted SDLC practices ([sdlc.md](sdlc.md)).
+
+## Phase 0 — detail (next)
+**Goal:** a "living" restaurant. The simulation runs in compressed time and lands source-system exports in Unity Catalog.
+- Simulated time: 1 real day = 2 restaurant days. Job runs 4×/day (Europe/Stockholm):
+  06:00 Day A lunch · 12:00 Day A dinner · 18:00 Day B lunch · 00:00 Day B dinner. Mondays are skipped (closed).
+- A state file (`state.json` in a UC Volume) holds the simulated calendar so runs advance correctly and idempotently.
+- Each run produces that service's exports: POS receipts, reservations/no-shows, staff shifts, a few reviews.
+- The owner's hand-kept files (staff list, shift plan) live in `data/manual/` and are uploaded to the Volume.
+- Deployed with a Declarative Automation Bundle; the job starts **paused**.
+
+**Before building:** walk through [data-discovery.md](data-discovery.md) and the `TODO(owner)` items in `business/` with the owner.
+
+**Definition of done:** bundle validates and deploys; job run advances the calendar; files land in the Volume; first tables queryable; tests green.
+
+## Decision log
+| Date | Decision | Ref |
+|---|---|---|
+| 2026-12-19 | Business baseline confirmed (40 seats, Tue–Sun, ~12 staff, ~900 covers/wk, just opening) | CLAUDE.md |
+| 2026-12-19 | Simulate source-system exports as files, not direct table writes | [ADR-0001](adr/0001-simulate-source-system-exports.md) |
+| 2026-12-19 | Business docs: Markdown source of truth → rendered PDF/DOCX later | [ADR-0002](adr/0002-markdown-source-for-business-docs.md) |
+| 2026-12-19 | Simulation scheduled as a Databricks Job deployed via bundle | [ADR-0003](adr/0003-databricks-job-via-bundle-for-simulation.md) |

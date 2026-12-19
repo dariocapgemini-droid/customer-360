@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pytest:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(ruff check:*)",
+      "Bash(ruff format:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(databricks bundle validate:*)",
+      "Bash(databricks bundle summary:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.databrickscfg)",
+      "Bash(databricks bundle destroy:*)",
+      "Bash(git push --force:*)"
+    ],
+    "ask": [
+      "Bash(databricks bundle deploy:*)",
+      "Bash(databricks bundle run:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+# Data contract template (ODCS-style). Verify the current standard version before use.
+apiVersion: v3.0.0          # TODO: verify current ODCS version
+kind: DataContract
+id: trattoria.<layer>.<dataset>
+name: <dataset>
+version: 0.1.0
+status: draft               # draft | active | deprecated
+domain: <restaurant-ops | sales | guests | supply>
+dataProduct: <data product name>
+description:
+  purpose: <why this dataset exists, for whom>
+  usage: <how consumers should use it>
+  limitations: <known gaps>
+team:
+  - username: owner
+    role: owner
+schema:
+  - name: <dataset>
+    physicalName: trattoria.<layer>.<dataset>
+    physicalType: table
+    properties:
+      - name: <column>
+        logicalType: string     # string | integer | number | date | timestamp | boolean
+        required: true
+        primaryKey: false
+        classification: public  # public | internal | pii
+        description: <meaning>
+quality:
+  - rule: <e.g. receipt_id is unique>
+    type: sql
+    query: SELECT COUNT(*) - COUNT(DISTINCT receipt_id) FROM ${object}
+    mustBe: 0
+slaProperties:
+  - property: latency
+    value: 6
+    unit: h

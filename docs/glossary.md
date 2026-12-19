@@ -1,0 +1,38 @@
+# Glossary
+
+## Restaurant
+| Term | Meaning |
+|---|---|
+| Cover | One guest served. "900 covers/week" = 900 guests. |
+| Service | One meal period: lunch or dinner. |
+| Table turn | How many times a seat is used in a service (covers ÷ seats). |
+| Average spend / ticket average | Net sales ÷ covers. |
+| Z-report (dagsrapport) | End-of-day POS report with totals per VAT rate and payment method. X-report = intermediate. |
+| Kassaregister / kontrollenhet | Certified till + control unit required by Skatteverket for cash-handling businesses in Sweden. |
+| Food cost % | Cost of ingredients used ÷ food sales. |
+| Prime cost | Food + beverage + labour cost. |
+| No-show | Booked guest who doesn't come and doesn't cancel. |
+| Mise en place | Prep before service. |
+| Coperto | Italian cover charge (bread/service) — not common in Sweden. |
+| Dagens lunch | Swedish weekday lunch offer, fixed price incl. salad/bread/coffee. |
+| Arbetsgivaravgift | Swedish employer social contributions (~31.42% of gross wages). |
+| Moms | Swedish VAT: 12% food & non-alcoholic drinks, 25% alcohol. |
+| Swish | Swedish mobile payment. |
+
+## Data & Databricks
+| Term | Meaning |
+|---|---|
+| Lakehouse | Data lake storage + warehouse features (tables, ACID, SQL). |
+| Unity Catalog (UC) | Governance layer: `catalog.schema.object`, permissions, lineage. |
+| Volume | UC object for files (non-tabular): CSV, JSON, PDF… |
+| Bronze / Silver / Gold | Raw → cleaned/conformed → business-ready layers (medallion). |
+| Auto Loader | Incremental file ingestion from cloud storage/Volumes. |
+| Lakeflow Declarative Pipelines | Declarative ETL with expectations (formerly DLT). |
+| Declarative Automation Bundles | IaC for Databricks jobs/pipelines (formerly Databricks Asset Bundles, DABs); `databricks.yml`. |
+| Genie | Natural-language Q&A over tables. |
+| Unity Ontology | Semantic layer for business concepts (formerly Genie Ontology). |
+| Agent Bricks | Databricks framework for building agents (e.g. Knowledge Assistant). |
+| Unity Gateway | Governed gateway to AI models/tools; usable from terminal (e.g. `ug claude`). |
+| Data product | A dataset (or set) with an owner, consumers, docs and guarantees. |
+| Data contract | Machine-readable agreement on schema, quality and SLA of a dataset (e.g. ODCS). |
+| ADR | Architecture Decision Record. |
