@@ -16,6 +16,12 @@ variables:
   owner_group:
     description: Name of the workspace group that gets all privileges on the catalog
 
+# Workspace permissions (jobs, pipelines, the deployed bundle folder). Unity Catalog grants are separate:
+# they live on the catalog in resources/unity_catalog.yml. Applies to every resource in the bundle.
+permissions:
+  - group_name: ${var.owner_group}
+    level: CAN_MANAGE
+
 targets:
   dev:
     default: true

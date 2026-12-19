@@ -136,3 +136,8 @@ def test_grants_use_variable_not_a_literal_group_name() -> None:
     assert "default" not in _load("bundle/databricks.yml")["variables"]["owner_group"]
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert "BUNDLE_VAR_owner_group: ${{ secrets.OWNER_GROUP }}" in wf.read_text()
+
+
+def test_bundle_wide_permissions_go_to_owner_group_only() -> None:
+    perms = _load("bundle/databricks.yml")["permissions"]
+    assert perms == [{"group_name": "${var.owner_group}", "level": "CAN_MANAGE"}]
