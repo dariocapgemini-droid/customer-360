@@ -1,6 +1,9 @@
 # Declarative Automation Bundle (formerly Databricks Asset Bundle) for Trattoria Vasastan.
 # The workspace host is NOT stored here (public repo): it comes from the environment
 # (DATABRICKS_HOST in CI) or from a local CLI profile (`databricks ... -p trattoria-dev`).
+#
+# No `mode: development`: that mode prefixes resource names ("[dev user] ..."), which would
+# break the naming convention (ADR-0004). Schedules stay paused through `pause_status`.
 bundle:
   name: trattoria_vasastan
 
@@ -10,4 +13,3 @@ include:
 targets:
   dev:
     default: true
-    mode: development

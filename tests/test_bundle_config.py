@@ -1,6 +1,7 @@
 """Offline checks for the bundle and workflow files (real validation runs in CI)."""
 
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -21,7 +22,7 @@ def test_bundle_has_no_workspace_host() -> None:
 
 
 def test_simulation_job_schedule_is_paused_and_stockholm() -> None:
-    job = _load("bundle/resources/simulation_job.yml")["resources"]["jobs"]["simulation_tick"]
+    job = _load("bundle/resources/jobs.yml")["resources"]["jobs"]["sim_service_tick"]
     sched = job["schedule"]
     assert sched["pause_status"] == "PAUSED"
     assert sched["timezone_id"] == "Europe/Stockholm"
@@ -29,7 +30,7 @@ def test_simulation_job_schedule_is_paused_and_stockholm() -> None:
 
 
 def test_job_python_file_exists() -> None:
-    job = _load("bundle/resources/simulation_job.yml")["resources"]["jobs"]["simulation_tick"]
+    job = _load("bundle/resources/jobs.yml")["resources"]["jobs"]["sim_service_tick"]
     rel = job["tasks"][0]["spark_python_task"]["python_file"]
     assert (ROOT / "bundle/resources" / rel).resolve().exists()
 
@@ -91,3 +92,34 @@ def test_workflows_force_service_principal_auth() -> None:
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         text = wf.read_text(encoding="utf-8")
         assert text.count("DATABRICKS_AUTH_TYPE: oauth-m2m") == text.count("DATABRICKS_HOST:")
+
+
+SNAKE = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)+$")
+SNAKE_ANY = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
+def test_job_names_follow_domain_purpose_action() -> None:
+    jobs = _load("bundle/resources/jobs.yml")["resources"]["jobs"]
+    for key, job in jobs.items():
+        assert SNAKE.match(job["name"]), f"{job['name']} must be <domain>_<purpose>_<action>"
+        assert key == job["name"], "resource key and deployed name must be identical"
+
+
+def test_unity_catalog_names_and_wiring() -> None:
+    res = _load("bundle/resources/unity_catalog.yml")["resources"]
+    assert list(res["catalogs"]) == ["trattoria"]
+    assert set(res["schemas"]) == {"landing", "bronze", "silver", "gold", "ops"}
+    assert set(res["volumes"]) == {"pos", "booking", "manual", "documents", "sim"}
+    for kind in ("catalogs", "schemas", "volumes"):
+        for key, obj in res[kind].items():
+            assert SNAKE_ANY.match(obj["name"]) and key == obj["name"]
+    # references (not literal strings) make the bundle create parents before children
+    for schema in res["schemas"].values():
+        assert schema["catalog_name"] == "${resources.catalogs.trattoria.name}"
+    for vol in res["volumes"].values():
+        assert vol["schema_name"].startswith("${resources.schemas.")
+        assert vol["catalog_name"] == "${resources.catalogs.trattoria.name}"
+
+
+def test_bundle_is_not_in_development_mode() -> None:
+    assert "mode" not in _load("bundle/databricks.yml")["targets"]["dev"]

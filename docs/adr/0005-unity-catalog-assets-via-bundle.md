@@ -1,0 +1,24 @@
+# ADR-0005: Create Unity Catalog assets with the bundle
+
+- **Status:** accepted (to be confirmed by the first deploy)
+- **Date:** 2026-12-19
+- **Deciders:** owner, Claude
+
+## Context
+We need the catalog, schemas and volumes before any data lands. Options: click them together in the UI, run SQL
+by hand, or declare them in the bundle. Free Edition's rules for creating catalogs are not verified.
+
+## Decision
+Declare `catalogs`, `schemas` and `volumes` in `bundle/resources/unity_catalog.yml` (resource types verified in the
+Databricks CLI's bundle schema, 2026-12-19). The service principal that deploys becomes the owner. A grant gives
+the group `account users` all privileges, which is acceptable in a one-person workspace.
+We dropped `mode: development` so names are not prefixed.
+
+## Fallback
+If Free Edition refuses `CREATE CATALOG` (permission or storage root): remove the catalog resource, point schemas to
+catalog `workspace`, and name them `trattoria_<layer>` (see `docs/architecture.md`).
+
+## Consequences
+- Assets are reproducible and reviewed like code. Removing a resource from the bundle and deploying drops it,
+  so volumes holding data must be handled with care later (use `lifecycle: prevent_destroy` once data exists).
+- `bundle validate` cannot check permissions; the first deploy is the real test.

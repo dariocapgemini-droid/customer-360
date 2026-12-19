@@ -23,7 +23,7 @@
 ## Unity Catalog naming
 - Preferred: catalog `trattoria`, schemas `landing`, `bronze`, `silver`, `gold`, `ops` (state, logs).
 - Fallback on Free Edition (if catalog creation is restricted): catalog `workspace`, schemas `trattoria_landing`, `trattoria_bronze`, …
-- Volumes: `landing.pos`, `landing.booking`, `landing.manual`, `landing.documents`; `ops.sim` for `state.json`.
+- Volumes: `landing.pos`, `landing.booking`, `landing.manual`, `landing.documents`; `ops.sim` for `state.json` (created by `bundle/resources/unity_catalog.yml`, ADR-0005).
 - Tables: singular `snake_case` entity names, e.g. `silver.receipt_line`. Every bronze table carries `_ingested_at`, `_source_file`.
 
 ## Simulation (Phase 0)

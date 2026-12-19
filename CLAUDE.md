@@ -40,6 +40,7 @@ trattoria, fresh pasta, regional Italian · **just opening** (no history at simu
 - Python 3.11+, formatted/linted with `ruff`, tests with `pytest`.
 - Unity Catalog naming: `trattoria.<layer>.<entity>` with layers `landing` (volumes), `bronze`, `silver`, `gold`, `ops`.
   On Free Edition, if creating catalogs is not allowed, use `workspace.trattoria_<layer>.<entity>` (see platform-notes).
+- Names: snake_case everywhere; jobs/pipelines `<domain>_<purpose>_<action>`, volumes = source system, schemas = layer (ADR-0004).
 - Simulated time: 1 real day = 2 restaurant days; runs at 06/12/18/00 Europe/Stockholm (ADR-0003).
 
 ## Commands

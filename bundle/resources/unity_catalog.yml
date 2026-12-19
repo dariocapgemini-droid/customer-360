@@ -1,0 +1,65 @@
+# Unity Catalog assets, created and owned by the bundle (ADR-0005).
+# Layout follows docs/architecture.md: catalog > schema (layer) > volume (source system).
+resources:
+  catalogs:
+    trattoria:
+      name: trattoria
+      comment: Trattoria Vasastan (fictional restaurant), learning lakehouse
+      grants:
+        # One-person workspace: the human owner is a member of `account users`. Tighten later.
+        - principal: account users
+          privileges: [ALL_PRIVILEGES]
+
+  schemas:
+    landing:
+      name: landing
+      catalog_name: ${resources.catalogs.trattoria.name}
+      comment: Files exactly as the source systems deliver them
+    bronze:
+      name: bronze
+      catalog_name: ${resources.catalogs.trattoria.name}
+      comment: Raw tables, append-only
+    silver:
+      name: silver
+      catalog_name: ${resources.catalogs.trattoria.name}
+      comment: Cleaned and conformed tables
+    gold:
+      name: gold
+      catalog_name: ${resources.catalogs.trattoria.name}
+      comment: Business-ready KPIs and data products
+    ops:
+      name: ops
+      catalog_name: ${resources.catalogs.trattoria.name}
+      comment: Simulation state and operational logs
+
+  volumes:
+    pos:
+      name: pos
+      catalog_name: ${resources.catalogs.trattoria.name}
+      schema_name: ${resources.schemas.landing.name}
+      volume_type: MANAGED
+      comment: POS exports (receipts, Z-report)
+    booking:
+      name: booking
+      catalog_name: ${resources.catalogs.trattoria.name}
+      schema_name: ${resources.schemas.landing.name}
+      volume_type: MANAGED
+      comment: Booking system exports (reservations)
+    manual:
+      name: manual
+      catalog_name: ${resources.catalogs.trattoria.name}
+      schema_name: ${resources.schemas.landing.name}
+      volume_type: MANAGED
+      comment: Files the owner keeps by hand (staff, shifts)
+    documents:
+      name: documents
+      catalog_name: ${resources.catalogs.trattoria.name}
+      schema_name: ${resources.schemas.landing.name}
+      volume_type: MANAGED
+      comment: Business documents (menus, handbook, invoices)
+    sim:
+      name: sim
+      catalog_name: ${resources.catalogs.trattoria.name}
+      schema_name: ${resources.schemas.ops.name}
+      volume_type: MANAGED
+      comment: Simulation state file (state.json)

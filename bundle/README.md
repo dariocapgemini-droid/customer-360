@@ -3,7 +3,8 @@
 Declarative Automation Bundle (formerly Databricks Asset Bundle), see ADR-0003.
 
 - `databricks.yml`: bundle name and the `dev` target. No host or secrets in the file (the repo is public).
-- `resources/simulation_job.yml`: serverless job, 4 runs per real day, Europe/Stockholm, **paused**.
+- `resources/jobs.yml`: serverless job `sim_service_tick`, 4 runs per real day, Europe/Stockholm, **paused**.
+- `resources/unity_catalog.yml`: catalog `trattoria`, schemas per layer, volumes per source system.
 - `src/tick.py`: placeholder task (calendar logic comes next).
 
 Deployment happens in GitHub Actions (`.github/workflows/`): validate on every PR, deploy after merge to

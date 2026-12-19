@@ -41,3 +41,5 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-19 | Simulate source-system exports as files, not direct table writes | [ADR-0001](adr/0001-simulate-source-system-exports.md) |
 | 2026-12-19 | Business docs: Markdown source of truth → rendered PDF/DOCX later | [ADR-0002](adr/0002-markdown-source-for-business-docs.md) |
 | 2026-12-19 | Simulation scheduled as a Databricks Job deployed via bundle | [ADR-0003](adr/0003-databricks-job-via-bundle-for-simulation.md) |
+| 2026-12-19 | Naming convention (snake_case, `<domain>_<purpose>_<action>`) | [ADR-0004](adr/0004-naming-convention.md) |
+| 2026-12-19 | Unity Catalog assets created by the bundle (fallback: `workspace.trattoria_*`) | [ADR-0005](adr/0005-unity-catalog-assets-via-bundle.md) |
