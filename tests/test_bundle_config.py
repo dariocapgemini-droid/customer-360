@@ -85,3 +85,9 @@ def test_secret_check_rejects_bad_shapes_without_printing_values(name: str, valu
     assert res.returncode == 1
     assert "PROBLEM" in res.stdout
     assert GOOD_ENV["DATABRICKS_CLIENT_SECRET"] not in res.stdout + res.stderr
+
+
+def test_workflows_force_service_principal_auth() -> None:
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        text = wf.read_text(encoding="utf-8")
+        assert text.count("DATABRICKS_AUTH_TYPE: oauth-m2m") == text.count("DATABRICKS_HOST:")
