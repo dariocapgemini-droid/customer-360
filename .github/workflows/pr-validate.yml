@@ -1,0 +1,39 @@
+name: PR validate
+
+# Runs on every pull request to main. Make this check ("validate") required in the
+# branch protection rule so a red check blocks the merge.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint and test
+        run: |
+          pip install -e ".[dev]"
+          ruff check .
+          ruff format --check .
+          pytest -q
+
+      - uses: databricks/setup-cli@main
+
+      # Needs the repository secrets below. Pull requests from forks cannot read secrets
+      # (GitHub rule), so this step fails there by design: only branches in this repo are validated.
+      - name: Validate bundle
+        working-directory: bundle
+        run: databricks bundle validate -t dev
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}

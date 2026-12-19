@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    simulation_tick:
+      name: trattoria-simulation-tick
+      description: Advances the simulated restaurant calendar by one service (placeholder for now).
+      # 4 runs per real day = 2 simulated days (ADR-0003). Deployed PAUSED on purpose.
+      schedule:
+        quartz_cron_expression: "0 0 0,6,12,18 * * ?"
+        timezone_id: Europe/Stockholm
+        pause_status: PAUSED
+      environments:
+        - environment_key: default
+          spec:
+            client: "2"
+      tasks:
+        - task_key: tick
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/tick.py
