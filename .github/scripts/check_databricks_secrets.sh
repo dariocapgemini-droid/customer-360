@@ -29,6 +29,12 @@ if [[ "$client_secret" =~ [[:space:]] ]]; then
   problem "DATABRICKS_CLIENT_SECRET contains whitespace or a newline (re-paste it carefully)"
 fi
 
+group="${BUNDLE_VAR_owner_group:-}"
+[[ -n "$group" ]] || problem "OWNER_GROUP secret is empty (the group that owns the Unity Catalog assets)"
+if [[ "$group" =~ ^[[:space:]]|[[:space:]]$ ]]; then
+  problem "OWNER_GROUP has leading or trailing whitespace (re-paste it carefully)"
+fi
+
 if ((problems > 0)); then
   exit 1
 fi

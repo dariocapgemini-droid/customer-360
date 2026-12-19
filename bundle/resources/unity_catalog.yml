@@ -6,9 +6,10 @@ resources:
       name: trattoria
       comment: Trattoria Vasastan (fictional restaurant), learning lakehouse
       grants:
-        # One-person workspace: the human owner is a member of `account users`. Tighten later.
-        - principal: account users
-          privileges: [ALL_PRIVILEGES]
+        # The owner group gets everything on the catalog; schemas and volumes inherit it.
+        # MANAGE is a separate privilege (grant/revoke access), so it is listed explicitly.
+        - principal: ${var.owner_group}
+          privileges: [ALL_PRIVILEGES, MANAGE]
 
   schemas:
     landing:

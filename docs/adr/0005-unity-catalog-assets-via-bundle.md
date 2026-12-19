@@ -10,8 +10,10 @@ by hand, or declare them in the bundle. Free Edition's rules for creating catalo
 
 ## Decision
 Declare `catalogs`, `schemas` and `volumes` in `bundle/resources/unity_catalog.yml` (resource types verified in the
-Databricks CLI's bundle schema, 2026-12-19). The service principal that deploys becomes the owner. A grant gives
-the group `account users` all privileges, which is acceptable in a one-person workspace.
+Databricks CLI's bundle schema, 2026-12-19). The service principal that deploys becomes the owner. The workspace is shared with other
+people, so one owner group (bundle variable `owner_group`, supplied by the GitHub secret `OWNER_GROUP`, never
+stored in git) gets `ALL_PRIVILEGES` and `MANAGE` on the catalog; schemas and volumes inherit it.
+The group must be usable in Unity Catalog (an account-level group; legacy workspace-local groups cannot be granted).
 We dropped `mode: development` so names are not prefixed.
 
 ## Fallback

@@ -10,6 +10,12 @@ bundle:
 include:
   - resources/*.yml
 
+variables:
+  # Group that owns and manages all Unity Catalog assets. NOT stored in git (public repo):
+  # CI passes it from the GitHub secret OWNER_GROUP; locally set BUNDLE_VAR_owner_group.
+  owner_group:
+    description: Name of the workspace group that gets all privileges on the catalog
+
 targets:
   dev:
     default: true

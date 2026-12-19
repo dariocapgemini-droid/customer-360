@@ -54,6 +54,7 @@ GOOD_ENV = {
     "DATABRICKS_HOST": "https://dbc-example.cloud.databricks.com",
     "DATABRICKS_CLIENT_ID": "12345678-1234-1234-1234-123456789abc",
     "DATABRICKS_CLIENT_SECRET": "dose-fake-secret-value",
+    "BUNDLE_VAR_owner_group": "example-owner-group",
 }
 
 
@@ -79,6 +80,8 @@ def test_secret_check_accepts_good_shapes() -> None:
         ("DATABRICKS_CLIENT_SECRET", "dose-fake secret"),
         ("DATABRICKS_CLIENT_SECRET", "dose-fake-secret\n"),
         ("DATABRICKS_CLIENT_SECRET", ""),
+        ("BUNDLE_VAR_owner_group", ""),
+        ("BUNDLE_VAR_owner_group", " example-owner-group"),
     ],
 )
 def test_secret_check_rejects_bad_shapes_without_printing_values(name: str, value: str) -> None:
@@ -123,3 +126,13 @@ def test_unity_catalog_names_and_wiring() -> None:
 
 def test_bundle_is_not_in_development_mode() -> None:
     assert "mode" not in _load("bundle/databricks.yml")["targets"]["dev"]
+
+
+def test_grants_use_variable_not_a_literal_group_name() -> None:
+    cat = _load("bundle/resources/unity_catalog.yml")["resources"]["catalogs"]["trattoria"]
+    (grant,) = cat["grants"]
+    assert grant["principal"] == "${var.owner_group}"  # public repo: no real names in git
+    assert {"ALL_PRIVILEGES", "MANAGE"} <= set(grant["privileges"])
+    assert "default" not in _load("bundle/databricks.yml")["variables"]["owner_group"]
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        assert "BUNDLE_VAR_owner_group: ${{ secrets.OWNER_GROUP }}" in wf.read_text()
