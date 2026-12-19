@@ -29,7 +29,8 @@ trattoria, fresh pasta, regional Italian · **just opening** (no history at simu
 - **Verify before relying on a Databricks feature.** Check current docs, then update `docs/platform-notes.md` with the date verified.
 - **Business docs are co-authored.** Mark assumptions `TODO(owner)`; never set `status: confirmed` without explicit owner approval.
 - Simulate **source-system exports as files** landing in a UC Volume (ADR-0001) — don't write mock data straight into tables.
-- Keep changes small; one concern per commit. Never push to `main` directly.
+- Keep changes small; one concern per commit. Never commit or push to `main` (hook-enforced).
+- **Claude never deploys** or runs workspace resources (hook + deny list). Prepare, validate, then hand over via `/deploy`.
 
 ## Conventions
 - Currency SEK; timezone `Europe/Stockholm`; Swedish VAT: 12% food/non-alcoholic, 25% alcohol.
@@ -49,5 +50,14 @@ databricks bundle validate -t dev          # user runs locally (container can't 
 
 ## Workflow
 1. Explore (read the relevant docs/code) → 2. Plan (ask the owner if it's a big decision) →
-3. Build small → 4. Verify (tests, validate) → 5. Update `docs/roadmap.md` / add an ADR → 6. Commit.
-Project skills: `/new-phase`, `/business-doc`, `/data-contract`.
+3. Build small on a branch → 4. Verify (tests, validate) → 5. Update `docs/roadmap.md` / add an ADR →
+6. Commit + push the branch → 7. Open a PR to `main` using `.github/pull_request_template.md`.
+   **The PR description is where teaching happens**: explain the technical concepts and a reading order.
+   Don't add learning docs to the repo unless the owner asks for one. The owner reviews and merges.
+
+Project skills: `/new-phase`, `/business-doc`, `/data-contract`, `/deploy` (owner-invoked only).
+
+## Hooks (`.claude/settings.json` → `.claude/hooks/`)
+- `guard_bash.py` (PreToolUse, Bash): blocks Databricks deploy/run commands, pushes/commits to main, force-push;
+  runs ruff + pytest before any `git commit`. Tested in `tests/test_hooks.py`.
+- `format_python.py` (PostToolUse, Edit|Write): auto-formats edited Python with ruff.
