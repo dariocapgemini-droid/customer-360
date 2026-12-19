@@ -25,7 +25,9 @@
 | Lakehouse | Data lake storage + warehouse features (tables, ACID, SQL). |
 | Unity Catalog (UC) | Governance layer: `catalog.schema.object`, permissions, lineage. |
 | Volume | UC object for files (non-tabular): CSV, JSON, PDF… |
-| Bronze / Silver / Gold | Raw → cleaned/conformed → business-ready layers (medallion). |
+| Medallion (bronze/silver/gold) | Common layer naming; **not used here**. Rough mapping: landing ≈ pre-bronze, sources ≈ bronze, data products ≈ silver/gold. |
+| Core data product | Built from one source application, close to its table, lightly enriched. |
+| Composite data product | Built only from other data products (core or composite). |
 | Auto Loader | Incremental file ingestion from cloud storage/Volumes. |
 | Lakeflow Declarative Pipelines | Declarative ETL with expectations (formerly DLT). |
 | Declarative Automation Bundles | IaC for Databricks jobs/pipelines (formerly Databricks Asset Bundles, DABs); `databricks.yml`. |

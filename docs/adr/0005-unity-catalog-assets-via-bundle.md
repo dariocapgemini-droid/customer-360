@@ -17,8 +17,8 @@ The group must be usable in Unity Catalog (an account-level group; legacy worksp
 We dropped `mode: development` so names are not prefixed.
 
 ## Fallback
-If Free Edition refuses `CREATE CATALOG` (permission or storage root): remove the catalog resource, point schemas to
-catalog `workspace`, and name them `trattoria_<layer>` (see `docs/architecture.md`).
+If Free Edition refuses `CREATE CATALOG` (permission, storage root or a limit on the number of catalogs): remove the
+catalog resources, put the schemas in catalog `workspace` and prefix them (`landing_pos`, `sources_pos`, ...).
 
 ## Consequences
 - Assets are reproducible and reviewed like code. Removing a resource from the bundle and deploying drops it,

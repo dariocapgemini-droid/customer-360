@@ -11,11 +11,10 @@ and are painful to change later. Bundle `mode: development` also prefixes names,
 ## Decision
 - Everything is lowercase ASCII **snake_case**.
 - **Jobs and pipelines:** `<domain>_<purpose>_<action>`, e.g. `sim_service_tick`, `ingest_pos_receipts`,
-  `build_gold_daily_kpis`. Domains so far: `sim`, `ingest`, `build`, `quality`, `export`.
+  `build_daily_sales`. Domains so far: `sim`, `ingest`, `build`, `quality`, `export`.
 - The bundle resource key and the deployed `name` are identical. No environment, owner or version in the name.
-- **Unity Catalog:** catalog `trattoria`; schemas are the layer (`landing`, `bronze`, `silver`, `gold`, `ops`);
-  volumes are the source system (`pos`, `booking`, `manual`, `documents`, `sim`); tables are singular entities
-  (`receipt`, `receipt_line`, `reservation`).
+- **Unity Catalog:** catalog, schema and volume structure is defined in ADR-0006 (supersedes the first version here).
+  Tables are singular entities (`receipt`, `receipt_line`, `reservation`).
 - Environments are separated by workspace or catalog, not by name prefixes (revisit when the Azure target exists).
 - A test (`tests/test_bundle_config.py`) enforces the pattern.
 

@@ -6,7 +6,7 @@ version: 0.1
 effective_from: 2027-01-12
 owner: owner
 status: draft
-lakehouse_target: /Volumes/trattoria/landing/documents/menu/lunch/
+lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/menu/lunch/
 ---
 
 # Lunch vecka {{iso_week}} — Trattoria Vasastan

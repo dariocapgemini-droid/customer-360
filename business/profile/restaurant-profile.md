@@ -6,7 +6,7 @@ version: 0.1
 effective_from: 2027-01-12
 owner: owner
 status: draft
-lakehouse_target: /Volumes/trattoria/landing/documents/profile/
+lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/profile/
 ---
 
 # Trattoria Vasastan — restaurant profile
