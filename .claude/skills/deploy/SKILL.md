@@ -21,8 +21,7 @@ exact commands; the owner runs them in their own terminal or VS Code.
    ```
 3. Check it: `databricks auth profiles` (shows `trattoria-dev` valid) and
    `databricks current-user me -p trattoria-dev`.
-4. The bundle's `dev` target points at the profile name only (`workspace.profile: trattoria-dev`),
-   so the workspace URL stays in `~/.databrickscfg`, never in git.
+4. The bundle does not store the host or profile (public repo). Locally pass the profile: `-p trattoria-dev`.
 
 ## 1. Preconditions (Claude checks)
 - The change is merged via a reviewed PR, or the owner explicitly wants to deploy a feature branch to `dev`.
@@ -31,7 +30,7 @@ exact commands; the owner runs them in their own terminal or VS Code.
 
 ## 2. Validate (Claude may run, read-only)
 ```bash
-cd bundle && databricks bundle validate -t dev
+cd bundle && databricks bundle validate -t dev -p trattoria-dev
 ```
 In a cloud session the workspace is unreachable: then print the command for the owner instead.
 Explain any warnings in plain words.
@@ -40,9 +39,9 @@ Explain any warnings in plain words.
 Print, don't run, a short checklist like:
 ```bash
 cd bundle
-databricks bundle deploy -t dev          # creates/updates job, volumes etc.
-databricks bundle summary -t dev         # what got deployed, with links
-databricks bundle run -t dev <job_key>   # optional manual test run
+databricks bundle deploy -t dev -p trattoria-dev          # creates/updates job, volumes etc.
+databricks bundle summary -t dev -p trattoria-dev         # what got deployed, with links
+databricks bundle run -t dev -p trattoria-dev <job_key>   # optional manual test run
 ```
 Say what each command will change in the workspace and how to undo it.
 Scheduled jobs are deployed **paused**; unpausing is a separate, explicit owner decision.

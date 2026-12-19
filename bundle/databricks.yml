@@ -1,0 +1,13 @@
+# Declarative Automation Bundle (formerly Databricks Asset Bundle) for Trattoria Vasastan.
+# The workspace host is NOT stored here (public repo): it comes from the environment
+# (DATABRICKS_HOST in CI) or from a local CLI profile (`databricks ... -p trattoria-dev`).
+bundle:
+  name: trattoria_vasastan
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    mode: development

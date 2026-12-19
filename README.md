@@ -1,4 +1,4 @@
-# Trattoria Vasastan — a learning lakehouse
+# Trattoria Vasastan — a learning lakehouse 
 
 A long-running (≈1 year) learning project: we run a **fictional** Italian neighbourhood trattoria in
 Vasastan, Stockholm, and use its (mocked) data to learn the Databricks lakehouse end to end —

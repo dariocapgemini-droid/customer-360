@@ -55,14 +55,47 @@ def current_branch() -> str:
         return ""
 
 
-def simple_commands(command: str) -> list[list[str]]:
-    """Split a shell line into simple commands (tokens), one per `&&`, `||`, `;`, `|` or line.
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2[ \t]*(?=\n|$)", re.DOTALL)
+SEPARATORS = {"&", "|", ";", "\n"}
 
-    Only the first word of each simple command counts as the program, so text that merely
-    *mentions* a command (an echo, a heredoc, a test file) is not mistaken for running it.
+
+def split_unquoted(command: str) -> list[str]:
+    """Cut a shell line at `&&`, `||`, `&`, `|`, `;` and newlines that are outside quotes."""
+    segments, current, quote, i = [], [], "", 0
+    while i < len(command):
+        ch = command[i]
+        if quote:
+            current.append(ch)
+            if ch == "\\" and quote == '"' and i + 1 < len(command):
+                current.append(command[i + 1])
+                i += 1
+            elif ch == quote:
+                quote = ""
+        elif ch == "\\" and i + 1 < len(command):
+            current.append(ch + command[i + 1])
+            i += 1
+        elif ch in "'\"":
+            quote = ch
+            current.append(ch)
+        elif ch in SEPARATORS:
+            segments.append("".join(current))
+            current = []
+        else:
+            current.append(ch)
+        i += 1
+    segments.append("".join(current))
+    return segments
+
+
+def simple_commands(command: str) -> list[list[str]]:
+    """Tokens of each simple command in a shell line.
+
+    Only the first word of a simple command counts as the program, so text that merely
+    *mentions* a command (quoted strings, heredoc bodies, echo) is not mistaken for running it.
     """
+    command = HEREDOC.sub("", command)
     result = []
-    for segment in re.split(r"&&|\|\||;|\||\n", command):
+    for segment in split_unquoted(command):
         try:
             tokens = shlex.split(segment)
         except ValueError:
