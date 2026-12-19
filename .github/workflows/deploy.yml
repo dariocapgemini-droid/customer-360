@@ -23,7 +23,10 @@ jobs:
       - uses: databricks/setup-cli@main
       - name: Validate bundle
         working-directory: bundle
-        run: databricks bundle validate -t dev
+        run: |
+          set -o pipefail
+          bash ../.github/scripts/check_databricks_secrets.sh
+          databricks bundle validate -t dev 2>&1 | sed -E 's/(account_id|workspace_id)=[^,]*/\1=***/g'
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
@@ -38,7 +41,10 @@ jobs:
       - uses: databricks/setup-cli@main
       - name: Deploy bundle
         working-directory: bundle
-        run: databricks bundle deploy -t dev
+        run: |
+          set -o pipefail
+          bash ../.github/scripts/check_databricks_secrets.sh
+          databricks bundle deploy -t dev 2>&1 | sed -E 's/(account_id|workspace_id)=[^,]*/\1=***/g'
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}

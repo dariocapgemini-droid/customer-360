@@ -32,7 +32,10 @@ jobs:
       # (GitHub rule), so this step fails there by design: only branches in this repo are validated.
       - name: Validate bundle
         working-directory: bundle
-        run: databricks bundle validate -t dev
+        run: |
+          set -o pipefail
+          bash ../.github/scripts/check_databricks_secrets.sh
+          databricks bundle validate -t dev 2>&1 | sed -E 's/(account_id|workspace_id)=[^,]*/\1=***/g'
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}

@@ -1,7 +1,10 @@
 """Offline checks for the bundle and workflow files (real validation runs in CI)."""
 
+import os
+import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,3 +46,42 @@ def test_workflows_never_inline_secrets() -> None:
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         text = wf.read_text(encoding="utf-8")
         assert "dapi" not in text and "https://" not in text.replace("https://json", "")
+
+
+SECRET_CHECK = ROOT / ".github" / "scripts" / "check_databricks_secrets.sh"
+GOOD_ENV = {
+    "DATABRICKS_HOST": "https://dbc-example.cloud.databricks.com",
+    "DATABRICKS_CLIENT_ID": "12345678-1234-1234-1234-123456789abc",
+    "DATABRICKS_CLIENT_SECRET": "dose-fake-secret-value",
+}
+
+
+def _run_secret_check(**overrides: str) -> subprocess.CompletedProcess:
+    env = {"PATH": os.environ["PATH"], **GOOD_ENV, **overrides}
+    return subprocess.run(
+        ["bash", str(SECRET_CHECK)], env=env, capture_output=True, text=True, check=False
+    )
+
+
+def test_secret_check_accepts_good_shapes() -> None:
+    assert _run_secret_check().returncode == 0
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("DATABRICKS_HOST", "https://dbc-example.cloud.databricks.com/"),
+        ("DATABRICKS_HOST", "https://dbc-example.cloud.databricks.com\n"),
+        ("DATABRICKS_HOST", ""),
+        ("DATABRICKS_CLIENT_ID", "1111111111111111"),
+        ("DATABRICKS_CLIENT_ID", ""),
+        ("DATABRICKS_CLIENT_SECRET", "dose-fake secret"),
+        ("DATABRICKS_CLIENT_SECRET", "dose-fake-secret\n"),
+        ("DATABRICKS_CLIENT_SECRET", ""),
+    ],
+)
+def test_secret_check_rejects_bad_shapes_without_printing_values(name: str, value: str) -> None:
+    res = _run_secret_check(**{name: value})
+    assert res.returncode == 1
+    assert "PROBLEM" in res.stdout
+    assert GOOD_ENV["DATABRICKS_CLIENT_SECRET"] not in res.stdout + res.stderr
