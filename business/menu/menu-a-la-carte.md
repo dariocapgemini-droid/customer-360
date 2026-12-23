@@ -1,9 +1,9 @@
 ---
 doc_type: menu
-title: Menu à la carte — Inverno 2027
+title: Menu à la carte — Inverno 2019
 language: it+sv+en
 version: 0.1
-effective_from: 2027-01-12
+effective_from: 2019-01-12
 season: winter
 owner: owner
 status: draft
@@ -11,7 +11,7 @@ lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/menu/
 ---
 
 # Trattoria Vasastan
-## Menu — Inverno / Vinter / Winter 2027
+## Menu — Inverno / Vinter / Winter 2019
 
 *Pasta fresca fatta in casa ogni mattina · Färsk pasta gjord här varje morgon · Fresh pasta made in-house every morning*
 

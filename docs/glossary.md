@@ -38,3 +38,5 @@
 | Data product | A dataset (or set) with an owner, consumers, docs and guarantees. |
 | Data contract | Machine-readable agreement on schema, quality and SLA of a dataset (e.g. ODCS). |
 | ADR | Architecture Decision Record. |
+| Simulated clock | The restaurant's own calendar (starts 2019-01-12). Business dates use it; load timestamps use the real clock. |
+| Scenario | An owner-controlled event on the simulated clock (e.g. lockdown); off by default. |

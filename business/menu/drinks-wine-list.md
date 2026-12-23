@@ -1,9 +1,9 @@
 ---
 doc_type: menu
-title: Bevande e vini — Inverno 2027
+title: Bevande e vini — Inverno 2019
 language: it+sv
 version: 0.1
-effective_from: 2027-01-12
+effective_from: 2019-01-12
 owner: owner
 status: draft
 lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/menu/

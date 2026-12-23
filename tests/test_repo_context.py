@@ -72,3 +72,10 @@ def test_business_docs_target_the_landing_catalog() -> None:
     for doc in BUSINESS_DOCS:
         target = _front_matter(doc)["lakehouse_target"]
         assert target.startswith("/Volumes/trattoria_landing/manual/files/"), f"{doc}: {target}"
+
+
+def test_business_docs_use_the_simulated_opening_date() -> None:
+    for doc in BUSINESS_DOCS:
+        text = doc.read_text(encoding="utf-8")
+        assert _front_matter(doc)["effective_from"] == "2019-01-12", doc
+        assert "2027" not in text, f"{doc} still mentions 2027"

@@ -3,7 +3,7 @@ doc_type: profile
 title: Trattoria Vasastan — restaurant profile
 language: en
 version: 0.1
-effective_from: 2027-01-12
+effective_from: 2019-01-12
 owner: owner
 status: draft
 lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/profile/
@@ -21,7 +21,7 @@ and a weekday *dagens lunch* for people working nearby. Warm, family-style servi
 |---|---|
 | Legal entity | Trattoria Vasastan AB (fictional), org.nr 559999-0101 |
 | Address | Fictional address on Upplandsgatan, 113 xx Stockholm (Vasastan) — `TODO(owner): street number/name ok?` |
-| Opening date | **Tuesday 2027-01-12** (simulated) — `TODO(owner): confirm opening date` |
+| Opening date | **Tuesday 2019-01-12** (simulated) — `TODO(owner): confirm opening date` |
 | Seats | 40 indoor (10 tables: 6×2, 3×4, 1×8 combinable) — `TODO(owner): table layout?` ; outdoor terrace 16 seats May–Sep (later) |
 | Opening hours | Tue–Fri lunch 11:00–14:30, dinner 17:00–22:30; Sat–Sun lunch 12:00–15:00, dinner 17:00–23:00; **Monday closed** |
 | Staff | ~12 people (see `staff/staff-roster.md`) |

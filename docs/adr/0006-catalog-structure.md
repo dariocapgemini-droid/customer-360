@@ -35,7 +35,7 @@ Rules:
 3. A source application keeps the same schema name in `landing` and `sources`. Many source applications can feed
    one composite product; one source application can feed several core products.
 4. The words bronze, silver and gold are not used in code or docs (the glossary maps them for learning).
-5. Volumes are named `files`; subfolders inside carry the content (`documents/menu/`, `receipts/2027/01/`).
+5. Volumes are named `files`; subfolders inside carry the content (`documents/menu/`, `receipts/2019/01/`).
 
 Owner choice: the catalog is spelled `trattoria_dataproducts` (one word), the only name that is not
 strict snake_case word-by-word; keep it exactly like this everywhere.

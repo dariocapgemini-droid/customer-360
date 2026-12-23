@@ -21,7 +21,7 @@ Key context (read when relevant):
 ## Business baseline (confirmed)
 40 seats · open Tue–Sun, lunch + dinner, **Monday closed** · ~12 staff · ~900 covers/week
 (≈35% lunch / 65% dinner) · avg spend/cover ≈180 SEK lunch, ≈450 SEK dinner · neighbourhood
-trattoria, fresh pasta, regional Italian · **just opening** (no history at simulation start).
+trattoria, fresh pasta, regional Italian · **just opening: Saturday 2019-01-12 on the simulated clock**, no history before it (ADR-0007).
 
 ## Hard rules
 - **Everything is fictional.** Invent names for people and companies; never use real persons, real businesses' data, or real reviews.
@@ -42,7 +42,9 @@ trattoria, fresh pasta, regional Italian · **just opening** (no history at simu
   (published, one schema per product, core or composite), `trattoria_ops`. No bronze/silver/gold naming.
   Consumers read only data products. If catalog creation is limited on Free Edition, see the fallback in ADR-0006.
 - Names: snake_case everywhere; jobs/pipelines `<domain>_<purpose>_<action>`, volumes = source system, schemas = source application or data product (ADR-0004, ADR-0006).
-- Simulated time: 1 real day = 2 restaurant days; runs at 06/12/18/00 Europe/Stockholm (ADR-0003).
+- Simulated time: 1 real day = 2 restaurant days (speed is a setting); runs at 06/12/18/00 Europe/Stockholm (ADR-0003).
+  Business dates/times come from the simulated clock; `_ingested_at` and job times use the real clock, UTC (ADR-0007).
+  Scenarios (lockdown etc.) are off by default; only the owner switches them on.
 
 ## Commands
 ```bash

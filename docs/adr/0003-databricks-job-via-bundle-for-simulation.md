@@ -20,6 +20,8 @@ kept in `state.json` in a UC Volume.
 | 18:00 | Day B lunch |
 | 00:00 | Day B dinner |
 
+See ADR-0007 for the start date (2019-01-12), the speed setting and the two clocks.
+
 ## Consequences
 - Teaches Jobs + bundles from Phase 0; no secrets in GitHub.
 - Generators must be plain Python packages runnable locally and on Databricks.
