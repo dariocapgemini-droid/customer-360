@@ -12,7 +12,7 @@
  Reviews, emails (later)     ─┘          schemas: pos, booking, manual   (+ _ingested_at, _source_file)
                                                  │
                                                  ▼
-                                        trattoria_data_products  published, one schema per product
+                                        trattoria_dataproducts  published, one schema per product
                                           core:      close to ONE source table, lightly enriched
                                           composite: built only from other data products (max 2 levels)
                                                  │
@@ -22,15 +22,15 @@
 ```
 
 ## Unity Catalog naming (ADR-0006)
-- Four catalogs: `trattoria_landing`, `trattoria_sources`, `trattoria_data_products`, `trattoria_ops`.
+- Four catalogs: `trattoria_landing`, `trattoria_sources`, `trattoria_dataproducts`, `trattoria_ops`.
 - Schemas: source application in landing/sources (`pos`, `booking`, `manual`); one data product per schema in
-  `data_products` (`daily_sales`, `guest_360`), with property `product_type = core | composite`.
+  `dataproducts` (`daily_sales`, `guest_360`), with property `product_type = core | composite`.
 - Volumes are named `files`: `trattoria_landing.pos.files`, `trattoria_landing.manual.files` (documents under `documents/`).
-  Simulation state: `trattoria_ops.simulator.state` (`state.json`). All created by `bundle/resources/unity_catalog.yml`.
+  Simulation state: `trattoria_ops.simulator.state` (`state.json`). Catalogs are created by hand (ADR-0005); schemas and volumes by `bundle/resources/unity_catalog/` (`schemas.yml`, `volumes.yml`).
 - Tables: singular `snake_case` entity names, e.g. `trattoria_sources.pos.receipt_line`. Tables in `sources`
   carry `_ingested_at`, `_source_file`.
 - Fallback on Free Edition (catalog limits): one catalog (`workspace`) with prefixed schemas `landing_pos`, `sources_pos`, ...
-- Consumers read only `data_products`.
+- Consumers read only `dataproducts`.
 
 ## Simulation (Phase 0)
 - A Databricks Job (serverless, deployed via a Declarative Automation Bundle) runs 4×/day.

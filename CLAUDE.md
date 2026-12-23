@@ -38,7 +38,7 @@ trattoria, fresh pasta, regional Italian · **just opening** (no history at simu
 - Currency SEK; timezone `Europe/Stockholm`; Swedish VAT: 12% food/non-alcoholic, 25% alcohol.
 - Code, identifiers, column names: English, `snake_case`. Business docs: realistic language mix (see `business/CLAUDE.md`).
 - Python 3.11+, formatted/linted with `ruff`, tests with `pytest`.
-- Unity Catalog (ADR-0006): catalogs `trattoria_landing` (files), `trattoria_sources` (raw tables), `trattoria_data_products`
+- Unity Catalog (ADR-0006): catalogs `trattoria_landing` (files), `trattoria_sources` (raw tables), `trattoria_dataproducts`
   (published, one schema per product, core or composite), `trattoria_ops`. No bronze/silver/gold naming.
   Consumers read only data products. If catalog creation is limited on Free Edition, see the fallback in ADR-0006.
 - Names: snake_case everywhere; jobs/pipelines `<domain>_<purpose>_<action>`, volumes = source system, schemas = source application or data product (ADR-0004, ADR-0006).
