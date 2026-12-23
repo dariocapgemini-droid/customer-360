@@ -12,7 +12,7 @@ external location is not available. The UI creates catalogs on Default Storage.
 
 ## Decision
 - The four catalogs (ADR-0006) are created **once by hand in the UI** with Default Storage, owned by the owner group.
-- The bundle (`bundle/resources/unity_catalog.yml`) declares **schemas and volumes** inside them, and jobs.
+- The bundle (`bundle/resources/unity_catalog/` (`schemas.yml`, `volumes.yml`)) declares **schemas and volumes** inside them, and jobs.
 - The service principal that deploys needs `USE CATALOG`, `CREATE SCHEMA` on each catalog (granted by the owner).
 - Workspace permissions on jobs come from the bundle (`permissions:` with `${var.owner_group}`, secret `OWNER_GROUP`).
 

@@ -1,0 +1,35 @@
+# Unity Catalog schemas (ADR-0005, structure in ADR-0006).
+# The CATALOGS are created once by hand in the UI (Default Storage): this workspace's metastore has no storage
+# root, so the API refuses to create them. This file creates the schemas inside them.
+# Key convention: `<catalog>_<schema>`, e.g. `landing_pos`. In landing and sources the schema is a source application.
+# Data product schemas are added to trattoria_dataproducts one by one, each with product_type core|composite.
+resources:
+  schemas:
+    landing_pos:
+      name: pos
+      catalog_name: trattoria_landing
+      comment: "POS exports (receipts, Z-report)"
+    landing_booking:
+      name: booking
+      catalog_name: trattoria_landing
+      comment: "Booking system exports (reservations)"
+    landing_manual:
+      name: manual
+      catalog_name: trattoria_landing
+      comment: "Files the owner keeps by hand: CSV, Excel, PDF"
+    sources_pos:
+      name: pos
+      catalog_name: trattoria_sources
+      comment: "Raw POS tables"
+    sources_booking:
+      name: booking
+      catalog_name: trattoria_sources
+      comment: "Raw booking tables"
+    sources_manual:
+      name: manual
+      catalog_name: trattoria_sources
+      comment: "Raw tables from the owner's manual files"
+    ops_simulator:
+      name: simulator
+      catalog_name: trattoria_ops
+      comment: "State of the restaurant simulator"

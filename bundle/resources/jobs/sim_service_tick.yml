@@ -17,4 +17,4 @@ resources:
         - task_key: tick
           environment_key: default
           spark_python_task:
-            python_file: ../src/tick.py
+            python_file: ../../src/tick.py

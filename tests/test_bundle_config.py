@@ -22,7 +22,9 @@ def test_bundle_has_no_workspace_host() -> None:
 
 
 def test_simulation_job_schedule_is_paused_and_stockholm() -> None:
-    job = _load("bundle/resources/jobs.yml")["resources"]["jobs"]["sim_service_tick"]
+    job = _load("bundle/resources/jobs/sim_service_tick.yml")["resources"]["jobs"][
+        "sim_service_tick"
+    ]
     sched = job["schedule"]
     assert sched["pause_status"] == "PAUSED"
     assert sched["timezone_id"] == "Europe/Stockholm"
@@ -30,9 +32,11 @@ def test_simulation_job_schedule_is_paused_and_stockholm() -> None:
 
 
 def test_job_python_file_exists() -> None:
-    job = _load("bundle/resources/jobs.yml")["resources"]["jobs"]["sim_service_tick"]
+    job = _load("bundle/resources/jobs/sim_service_tick.yml")["resources"]["jobs"][
+        "sim_service_tick"
+    ]
     rel = job["tasks"][0]["spark_python_task"]["python_file"]
-    assert (ROOT / "bundle/resources" / rel).resolve().exists()
+    assert (ROOT / "bundle/resources/jobs" / rel).resolve().exists()
 
 
 def test_deploy_needs_validate_and_environment_approval() -> None:
@@ -102,7 +106,7 @@ SNAKE_ANY = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
 def test_job_names_follow_domain_purpose_action() -> None:
-    jobs = _load("bundle/resources/jobs.yml")["resources"]["jobs"]
+    jobs = _load("bundle/resources/jobs/sim_service_tick.yml")["resources"]["jobs"]
     for key, job in jobs.items():
         assert SNAKE.match(job["name"]), f"{job['name']} must be <domain>_<purpose>_<action>"
         assert key == job["name"], "resource key and deployed name must be identical"
@@ -111,8 +115,16 @@ def test_job_names_follow_domain_purpose_action() -> None:
 CATALOGS = {"landing", "sources", "dataproducts", "ops"}
 
 
+def _unity_catalog_resources() -> dict:
+    """schemas.yml and volumes.yml merged into one resources dict."""
+    res: dict = {}
+    for name in ("schemas", "volumes"):
+        res.update(_load(f"bundle/resources/unity_catalog/{name}.yml")["resources"])
+    return res
+
+
 def test_unity_catalog_structure_follows_adr_0006() -> None:
-    res = _load("bundle/resources/unity_catalog.yml")["resources"]
+    res = _unity_catalog_resources()
     assert "catalogs" not in res, "catalogs are created by hand on Free Edition (ADR-0005)"
     for key, schema in res["schemas"].items():
         cat_key = key.removesuffix("_" + schema["name"])
@@ -135,7 +147,10 @@ def test_unity_catalog_structure_follows_adr_0006() -> None:
 
 
 def test_no_medallion_names_in_bundle() -> None:
-    text = (ROOT / "bundle" / "resources" / "unity_catalog.yml").read_text(encoding="utf-8")
+    text = "".join(
+        f.read_text(encoding="utf-8")
+        for f in (ROOT / "bundle" / "resources" / "unity_catalog").glob("*.yml")
+    )
     for word in ("bronze", "silver", "gold"):
         assert word not in text.lower()
 
@@ -156,7 +171,19 @@ def test_bundle_wide_permissions_go_to_owner_group_only() -> None:
 
 
 def test_catalog_names_are_exactly_the_four_agreed_ones() -> None:
-    res = _load("bundle/resources/unity_catalog.yml")["resources"]
+    res = _unity_catalog_resources()
     used = {s["catalog_name"] for s in res["schemas"].values()}
     allowed = {f"trattoria_{c}" for c in ("landing", "sources", "dataproducts", "ops")}
     assert used <= allowed
+
+
+def test_resource_files_are_split_by_kind_and_included() -> None:
+    """jobs/ holds only jobs, unity_catalog/ one kind per file; both folders are included."""
+    res_dir = ROOT / "bundle" / "resources"
+    assert not list(res_dir.glob("*.yml")), "resource files belong in a subfolder"
+    for f in (res_dir / "jobs").glob("*.yml"):
+        assert set(_load(str(f.relative_to(ROOT)))["resources"]) == {"jobs"}
+    assert set(_load("bundle/resources/unity_catalog/schemas.yml")["resources"]) == {"schemas"}
+    assert set(_load("bundle/resources/unity_catalog/volumes.yml")["resources"]) == {"volumes"}
+    include = _load("bundle/databricks.yml")["include"]
+    assert include == ["resources/jobs/*.yml", "resources/unity_catalog/*.yml"]

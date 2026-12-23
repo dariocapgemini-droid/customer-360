@@ -8,7 +8,8 @@ bundle:
   name: trattoria_vasastan
 
 include:
-  - resources/*.yml
+  - resources/jobs/*.yml
+  - resources/unity_catalog/*.yml
 
 variables:
   # Group that owns and manages all Unity Catalog assets. NOT stored in git (public repo):
@@ -17,7 +18,7 @@ variables:
     description: Name of the workspace group that gets all privileges on the catalog
 
 # Workspace permissions (jobs, pipelines, the deployed bundle folder). Unity Catalog grants are separate:
-# they live on the catalog in resources/unity_catalog.yml. Applies to every resource in the bundle.
+# they are set by the owner on the catalogs (ADR-0005). Applies to every resource in the bundle.
 permissions:
   - group_name: ${var.owner_group}
     level: CAN_MANAGE
