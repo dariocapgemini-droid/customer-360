@@ -24,6 +24,6 @@ version: 0.1
 effective_from: YYYY-MM-DD
 owner: owner            # the restaurant owner (user)
 status: draft | confirmed
-lakehouse_target: /Volumes/trattoria/landing/documents/<subfolder>/
+lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/<subfolder>/
 ---
 ```

@@ -8,7 +8,7 @@ Update status, dates and the decision log as we go. Use `/new-phase` to start or
 |---|---|---|---|---|---|
 | — | Setup | Owner writes down the concept, menu, suppliers, staff | Repo, CLAUDE.md, skills, ADRs, business context docs | local | **in progress** |
 | 0 | Excel → first catalog | Restaurant opens; POS, booking tool and the owner's Excel | UC catalog/schemas/volumes, first tables, Declarative Automation Bundle, scheduled Job, living simulation (4 runs/day) | Free | planned |
-| 1 | Lakehouse layers | Owner wants reliable daily numbers (Z-report vs bookings) | Bronze/silver/gold, Auto Loader, Lakeflow declarative pipelines, expectations | Free | planned |
+| 1 | Sources & core data products | Owner wants reliable daily numbers (Z-report vs bookings) | Landing → sources → core data products, Auto Loader, Lakeflow declarative pipelines, expectations | Free | planned |
 | 2 | Unstructured files | Invoices (PDF), menus, emails, reviews pile up | Volumes, document parsing (`ai_parse_document` etc.), text in tables | Free | planned |
 | 3 | Ask the data | "How did last week go?" without SQL | Genie spaces, Unity Ontology (ex Genie Ontology), metric views | Free | planned |
 | 4 | Agents | Assistant for allergen questions, supplier issues, review replies | Agent Bricks / agent frameworks (check Free Edition limits), evaluation | Free* | planned |
@@ -41,3 +41,6 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-19 | Simulate source-system exports as files, not direct table writes | [ADR-0001](adr/0001-simulate-source-system-exports.md) |
 | 2026-12-19 | Business docs: Markdown source of truth → rendered PDF/DOCX later | [ADR-0002](adr/0002-markdown-source-for-business-docs.md) |
 | 2026-12-19 | Simulation scheduled as a Databricks Job deployed via bundle | [ADR-0003](adr/0003-databricks-job-via-bundle-for-simulation.md) |
+| 2026-12-19 | Naming convention (snake_case, `<domain>_<purpose>_<action>`) | [ADR-0004](adr/0004-naming-convention.md) |
+| 2026-12-19 | Unity Catalog assets created by the bundle (fallback: one catalog, prefixed schemas) | [ADR-0005](adr/0005-unity-catalog-assets-via-bundle.md) |
+| 2026-12-19 | Four catalogs (landing, sources, data_products, ops) instead of medallion schemas; core/composite data products | [ADR-0006](adr/0006-catalog-structure.md) |

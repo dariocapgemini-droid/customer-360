@@ -1,7 +1,7 @@
 # Data contract template (ODCS-style). Verify the current standard version before use.
 apiVersion: v3.0.0          # TODO: verify current ODCS version
 kind: DataContract
-id: trattoria.<layer>.<dataset>
+id: trattoria_data_products.<data_product>.<table>
 name: <dataset>
 version: 0.1.0
 status: draft               # draft | active | deprecated
@@ -16,7 +16,7 @@ team:
     role: owner
 schema:
   - name: <dataset>
-    physicalName: trattoria.<layer>.<dataset>
+    physicalName: trattoria_data_products.<data_product>.<table>
     physicalType: table
     properties:
       - name: <column>

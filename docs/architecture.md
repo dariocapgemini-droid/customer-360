@@ -1,34 +1,40 @@
 # Architecture (target picture, evolves per phase)
 
 ```
- Source systems (simulated)            Unity Catalog
- ───────────────────────────           ──────────────────────────────────────────────
+ Source applications (simulated)        Unity Catalog (ADR-0006)
+ ──────────────────────────────         ─────────────────────────────────────────────────
  POS / till (kassaregister)  ─┐
-   receipts JSON, Z-report CSV │      landing (Volume: files as delivered)
- Booking system               ├──▶     │
-   reservations CSV            │       ▼
- Owner's Excel / CSV          │      bronze  (raw tables, append-only, + ingest metadata)
-   staff, shifts, menu prices  │       │
- Business documents (PDF)     │       ▼
-   menu, invoices, handbook    │      silver  (cleaned, conformed: receipt, receipt_line,
- Reviews, emails              ─┘               menu_item, reservation, shift, supplier…)
-                                       │
-                                       ▼
-                                     gold    (KPIs: covers, avg spend, food/labour cost %,
-                                               no-show rate; later Customer 360, data products)
-                                       │
+   receipts JSON, Z-report CSV │        trattoria_landing        files as delivered (volumes)
+ Booking system               ├──▶        schemas: pos, booking, manual
+   reservations CSV            │                 │
+ Owner's files (manual)       │                 ▼
+   staff, shifts, menus, PDFs  │        trattoria_sources        raw tables, append-only
+ Reviews, emails (later)     ─┘          schemas: pos, booking, manual   (+ _ingested_at, _source_file)
+                                                 │
+                                                 ▼
+                                        trattoria_data_products  published, one schema per product
+                                          core:      close to ONE source table, lightly enriched
+                                          composite: built only from other data products (max 2 levels)
+                                                 │
                          Genie / Ontology · Agents · Dashboards · Neo4j (Azure)
+
+                                        trattoria_ops            simulator state, logs (operators only)
 ```
 
-## Unity Catalog naming
-- Preferred: catalog `trattoria`, schemas `landing`, `bronze`, `silver`, `gold`, `ops` (state, logs).
-- Fallback on Free Edition (if catalog creation is restricted): catalog `workspace`, schemas `trattoria_landing`, `trattoria_bronze`, …
-- Volumes: `landing.pos`, `landing.booking`, `landing.manual`, `landing.documents`; `ops.sim` for `state.json`.
-- Tables: singular `snake_case` entity names, e.g. `silver.receipt_line`. Every bronze table carries `_ingested_at`, `_source_file`.
+## Unity Catalog naming (ADR-0006)
+- Four catalogs: `trattoria_landing`, `trattoria_sources`, `trattoria_data_products`, `trattoria_ops`.
+- Schemas: source application in landing/sources (`pos`, `booking`, `manual`); one data product per schema in
+  `data_products` (`daily_sales`, `guest_360`), with property `product_type = core | composite`.
+- Volumes are named `files`: `trattoria_landing.pos.files`, `trattoria_landing.manual.files` (documents under `documents/`).
+  Simulation state: `trattoria_ops.simulator.state` (`state.json`). All created by `bundle/resources/unity_catalog.yml`.
+- Tables: singular `snake_case` entity names, e.g. `trattoria_sources.pos.receipt_line`. Tables in `sources`
+  carry `_ingested_at`, `_source_file`.
+- Fallback on Free Edition (catalog limits): one catalog (`workspace`) with prefixed schemas `landing_pos`, `sources_pos`, ...
+- Consumers read only `data_products`.
 
 ## Simulation (Phase 0)
 - A Databricks Job (serverless, deployed via a Declarative Automation Bundle) runs 4×/day.
-- Each run: read `state.json` → generate one service's exports → write files to landing → (later) ingest → advance state.
+- Each run: read `state.json` → generate one service's exports → write files to `trattoria_landing` → (later) ingest → advance state.
 - Runs are **idempotent per simulated service** (file names include `sim_date` + `service`), so a retry never double-counts.
 
 ## Environments

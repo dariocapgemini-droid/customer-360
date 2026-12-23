@@ -1,6 +1,6 @@
 ---
 name: data-contract
-description: Scaffold or update a data contract for a Trattoria Vasastan dataset (bronze/silver/gold table or data product). Use when a dataset gets consumers or when the owner asks for a contract.
+description: Scaffold or update a data contract for a Trattoria Vasastan dataset (a table of a data product in trattoria_data_products). Use when a dataset gets consumers or when the owner asks for a contract.
 ---
 
 # Scaffold a data contract

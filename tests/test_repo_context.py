@@ -66,3 +66,9 @@ def test_relative_markdown_links_resolve() -> None:
             if not (md.parent / target).exists():
                 broken.append(f"{md.relative_to(ROOT)} -> {target}")
     assert not broken, broken
+
+
+def test_business_docs_target_the_landing_catalog() -> None:
+    for doc in BUSINESS_DOCS:
+        target = _front_matter(doc)["lakehouse_target"]
+        assert target.startswith("/Volumes/trattoria_landing/manual/files/"), f"{doc}: {target}"

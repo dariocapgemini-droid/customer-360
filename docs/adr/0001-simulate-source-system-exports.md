@@ -19,6 +19,6 @@ Option 2. Each simulated system emits its own export format (POS → JSON receip
 booking → CSV; owner → hand-kept CSV/XLSX; later PDFs, emails, reviews) into `landing` volumes.
 
 ## Consequences
-- Bronze ingestion (Auto Loader / pipelines) becomes a deliberate learning step in Phase 1.
+- Ingestion from landing into `sources` (Auto Loader / pipelines) becomes a deliberate learning step in Phase 1.
 - File names must be deterministic per simulated service for idempotency.
 - A "CRM-like" unified guest view is built later (Phase 5) from these sources rather than simulated directly.
