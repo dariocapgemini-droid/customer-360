@@ -108,18 +108,16 @@ def test_job_names_follow_domain_purpose_action() -> None:
         assert key == job["name"], "resource key and deployed name must be identical"
 
 
+CATALOGS = {"landing", "sources", "data_products", "ops"}
+
+
 def test_unity_catalog_structure_follows_adr_0006() -> None:
     res = _load("bundle/resources/unity_catalog.yml")["resources"]
-    assert {k: c["name"] for k, c in res["catalogs"].items()} == {
-        "landing": "trattoria_landing",
-        "sources": "trattoria_sources",
-        "data_products": "trattoria_data_products",
-        "ops": "trattoria_ops",
-    }
+    assert "catalogs" not in res, "catalogs are created by hand on Free Edition (ADR-0005)"
     for key, schema in res["schemas"].items():
         cat_key = key.removesuffix("_" + schema["name"])
-        assert cat_key in res["catalogs"], f"schema key {key} must be <catalog>_<schema>"
-        assert schema["catalog_name"] == f"${{resources.catalogs.{cat_key}.name}}"
+        assert cat_key in CATALOGS, f"schema key {key} must be <catalog>_<schema>"
+        assert schema["catalog_name"] == f"trattoria_{cat_key}"
         assert SNAKE_ANY.match(schema["name"])
     # landing and sources share the same source-application schema names
     by_catalog = {
@@ -131,7 +129,7 @@ def test_unity_catalog_structure_follows_adr_0006() -> None:
         schema_key = key.removesuffix("_" + vol["name"])
         assert schema_key in res["schemas"], f"volume key {key} must be <schema key>_<volume>"
         assert vol["schema_name"] == f"${{resources.schemas.{schema_key}.name}}"
-        assert vol["catalog_name"].startswith("${resources.catalogs.")
+        assert vol["catalog_name"] == res["schemas"][schema_key]["catalog_name"]
         assert SNAKE_ANY.match(vol["name"])
     assert {v["name"] for v in res["volumes"].values()} == {"files", "state"}
 
@@ -146,12 +144,7 @@ def test_bundle_is_not_in_development_mode() -> None:
     assert "mode" not in _load("bundle/databricks.yml")["targets"]["dev"]
 
 
-def test_grants_use_variable_not_a_literal_group_name() -> None:
-    catalogs = _load("bundle/resources/unity_catalog.yml")["resources"]["catalogs"]
-    for cat in catalogs.values():
-        (grant,) = cat["grants"]
-        assert grant["principal"] == "${var.owner_group}"  # public repo: no real names in git
-        assert {"ALL_PRIVILEGES", "MANAGE"} <= set(grant["privileges"])
+def test_owner_group_comes_from_secret_not_from_git() -> None:
     assert "default" not in _load("bundle/databricks.yml")["variables"]["owner_group"]
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
         assert "BUNDLE_VAR_owner_group: ${{ secrets.OWNER_GROUP }}" in wf.read_text()

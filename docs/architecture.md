@@ -26,7 +26,7 @@
 - Schemas: source application in landing/sources (`pos`, `booking`, `manual`); one data product per schema in
   `data_products` (`daily_sales`, `guest_360`), with property `product_type = core | composite`.
 - Volumes are named `files`: `trattoria_landing.pos.files`, `trattoria_landing.manual.files` (documents under `documents/`).
-  Simulation state: `trattoria_ops.simulator.state` (`state.json`). All created by `bundle/resources/unity_catalog.yml`.
+  Simulation state: `trattoria_ops.simulator.state` (`state.json`). Catalogs are created by hand (ADR-0005); schemas and volumes by `bundle/resources/unity_catalog.yml`.
 - Tables: singular `snake_case` entity names, e.g. `trattoria_sources.pos.receipt_line`. Tables in `sources`
   carry `_ingested_at`, `_source_file`.
 - Fallback on Free Edition (catalog limits): one catalog (`workspace`) with prefixed schemas `landing_pos`, `sources_pos`, ...

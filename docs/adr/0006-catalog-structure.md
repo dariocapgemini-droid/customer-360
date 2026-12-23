@@ -38,7 +38,7 @@ Rules:
 5. Volumes are named `files`; subfolders inside carry the content (`documents/menu/`, `receipts/2027/01/`).
 
 ## Consequences
-- Four catalogs mean four grant blocks. The owner group has all privileges on each; consumers later get only
+- The four catalogs are created by hand and owned by the owner group (ADR-0005); consumers later get only
   `SELECT` on `data_products`.
 - Free Edition may limit the number of catalogs. The deploy is the real test. Fallback: one catalog and prefixed
   schemas (`landing_pos`, `sources_pos`, ...).

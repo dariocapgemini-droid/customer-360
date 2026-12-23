@@ -7,7 +7,7 @@ with the date and source. Features and names change often.
 |---|---|---|---|---|
 | Unity Catalog, Volumes, serverless SQL/compute | yes | yes | owner note 2026-12 | Catalog creation rights on Free Edition: **to verify** (fallback in ADR-0006); number of catalogs allowed: **to verify** |
 | Jobs (scheduled, serverless) | yes (limits on concurrency) | yes | owner note 2026-12 | Verify quotas before Phase 0 |
-| Bundle resources `catalogs`, `schemas`, `volumes` | to verify (deploy permission) | yes | 2026-12-19 | Resource types and fields confirmed in the CLI's bundle JSON schema (github.com/databricks/cli); Free Edition's CREATE CATALOG permission is untested |
+| Bundle resources `schemas`, `volumes` | yes (first deploy 2026-12-23: catalog API refused) | yes | 2026-12-23 | Resource types confirmed in the CLI's bundle JSON schema. **Catalog creation via API fails on Free Edition** (`Metastore storage root URL does not exist`, Default Storage): create catalogs in the UI (ADR-0005) |
 | Declarative Automation Bundles | yes (CLI from local machine) | yes | owner note 2026-12 | Formerly Asset Bundles |
 | Agent Bricks — Knowledge Assistant | **no** | yes | owner note 2026-12 | Plan Phase 4 around this |
 | Unity Gateway (`ug claude`) | unclear | to verify | owner note 2026-12 | |
