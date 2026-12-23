@@ -25,7 +25,7 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 **Goal:** a "living" restaurant. The simulation runs in compressed time and lands source-system exports in Unity Catalog.
 - Simulated time: 1 real day = 2 restaurant days. Job runs 4×/day (Europe/Stockholm):
   06:00 Day A lunch · 12:00 Day A dinner · 18:00 Day B lunch · 00:00 Day B dinner. Mondays are skipped (closed).
-- A state file (`state.json` in a UC Volume) holds the simulated calendar so runs advance correctly and idempotently.
+- The simulated calendar starts on **Saturday 2019-01-12** (ADR-0007) and is kept in `state.json` (volume `trattoria_ops.simulator.state`), with the speed as a setting, so runs advance correctly and idempotently.
 - Each run produces that service's exports: POS receipts, reservations/no-shows, staff shifts, a few reviews.
 - The owner's hand-kept files (staff list, shift plan) live in `data/manual/` and are uploaded to the Volume.
 - Deployed with a Declarative Automation Bundle; the job starts **paused**.
@@ -44,3 +44,4 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-19 | Naming convention (snake_case, `<domain>_<purpose>_<action>`) | [ADR-0004](adr/0004-naming-convention.md) |
 | 2026-12-19 | Unity Catalog assets created by the bundle (fallback: one catalog, prefixed schemas) | [ADR-0005](adr/0005-unity-catalog-assets-via-bundle.md) |
 | 2026-12-19 | Four catalogs (landing, sources, dataproducts, ops) instead of medallion schemas; core/composite data products | [ADR-0006](adr/0006-catalog-structure.md) |
+| 2026-12-23 | Simulated clock: opening 2019-01-12, 2 sim days per real day, business time vs load time, scenarios off by default | [ADR-0007](adr/0007-simulated-clock.md) |

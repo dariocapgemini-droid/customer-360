@@ -3,7 +3,7 @@ doc_type: policy
 title: Bokningspolicy / Booking policy
 language: sv+en
 version: 0.1
-effective_from: 2027-01-12
+effective_from: 2019-01-12
 owner: owner
 status: draft
 lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/policies/

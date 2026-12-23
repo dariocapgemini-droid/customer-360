@@ -35,6 +35,7 @@
 ## Simulation (Phase 0)
 - A Databricks Job (serverless, deployed via a Declarative Automation Bundle) runs 4×/day.
 - Each run: read `state.json` → generate one service's exports → write files to `trattoria_landing` → (later) ingest → advance state.
+- The calendar starts on 2019-01-12 (ADR-0007). Business timestamps use the simulated clock; `_ingested_at` uses the real clock (UTC).
 - Runs are **idempotent per simulated service** (file names include `sim_date` + `service`), so a retry never double-counts.
 
 ## Environments
