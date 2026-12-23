@@ -43,4 +43,4 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-19 | Simulation scheduled as a Databricks Job deployed via bundle | [ADR-0003](adr/0003-databricks-job-via-bundle-for-simulation.md) |
 | 2026-12-19 | Naming convention (snake_case, `<domain>_<purpose>_<action>`) | [ADR-0004](adr/0004-naming-convention.md) |
 | 2026-12-19 | Unity Catalog assets created by the bundle (fallback: one catalog, prefixed schemas) | [ADR-0005](adr/0005-unity-catalog-assets-via-bundle.md) |
-| 2026-12-19 | Four catalogs (landing, sources, data_products, ops) instead of medallion schemas; core/composite data products | [ADR-0006](adr/0006-catalog-structure.md) |
+| 2026-12-19 | Four catalogs (landing, sources, dataproducts, ops) instead of medallion schemas; core/composite data products | [ADR-0006](adr/0006-catalog-structure.md) |

@@ -2,7 +2,7 @@
 # The CATALOGS themselves are created once by hand in the UI (Default Storage): this workspace's metastore has
 # no storage root, so the API refuses to create catalogs. The bundle creates schemas and volumes inside them.
 # Resource key convention: schema `landing_pos` (<catalog>_<schema>); volume `landing_pos_files`.
-# Data product schemas are added to trattoria_data_products one by one, each with product_type core|composite.
+# Data product schemas are added to trattoria_dataproducts one by one, each with product_type core|composite.
 resources:
   schemas:
     landing_pos:

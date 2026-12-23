@@ -108,7 +108,7 @@ def test_job_names_follow_domain_purpose_action() -> None:
         assert key == job["name"], "resource key and deployed name must be identical"
 
 
-CATALOGS = {"landing", "sources", "data_products", "ops"}
+CATALOGS = {"landing", "sources", "dataproducts", "ops"}
 
 
 def test_unity_catalog_structure_follows_adr_0006() -> None:
@@ -153,3 +153,10 @@ def test_owner_group_comes_from_secret_not_from_git() -> None:
 def test_bundle_wide_permissions_go_to_owner_group_only() -> None:
     perms = _load("bundle/databricks.yml")["permissions"]
     assert perms == [{"group_name": "${var.owner_group}", "level": "CAN_MANAGE"}]
+
+
+def test_catalog_names_are_exactly_the_four_agreed_ones() -> None:
+    res = _load("bundle/resources/unity_catalog.yml")["resources"]
+    used = {s["catalog_name"] for s in res["schemas"].values()}
+    allowed = {f"trattoria_{c}" for c in ("landing", "sources", "dataproducts", "ops")}
+    assert used <= allowed
