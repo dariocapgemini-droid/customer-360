@@ -23,6 +23,13 @@ period where the rules we want to practise (GDPR, Swedish certified cash registe
   simulated clock and effects (demand multiplier, reduced hours, takeaway only, closure). They are **off by default**
   and only the owner switches them on. Not built yet; the state and generator design must leave room for them.
 
+## Open topic: holidays and the weekly day off (decide later, noted 2026-12-24)
+Default is Monday closed. For each public holiday or special day the **owner decides** what happens: closed, open,
+special hours, or a demand change (e.g. Christmas buffet). If the weekly day off falls on a holiday the restaurant wants
+to open (e.g. Easter Monday), the day off moves to another day that week. The calendar of holidays is computed from rules
+(deterministic, no copying of real data), and the owner's decisions are configuration on the simulated clock, the same
+mechanism as scenarios. Not built yet.
+
 ## Consequences
 - The simulated seven-year bookkeeping retention matters from simulated 2026, a later test of deletion rules.
 - Prices and wages in the business documents are indicative; `TODO(owner)` where 2019 levels matter.
