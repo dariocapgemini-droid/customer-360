@@ -39,7 +39,7 @@ before writing generators. Edit freely; decisions go into ADRs / business docs.
 ## 4. Candidate entities
 | Entity | Grain | Key fields (draft) | Now (Phase 0) / Later |
 |---|---|---|---|
-| menu_item | one dish/drink version | item_id, name_it, category, price_sek, vat_rate, allergens, valid_from | Now |
+| menu_item | one dish/drink version | item_id, name_it, category, menu (lunch/dinner), price_sek, vat_rate, allergens, diet (VG/V/LF), cost_per_portion_sek, valid_from | Now |
 | receipt | one bill | receipt_id, service_date, service (lunch/dinner), table_no, covers, opened_at, closed_at, payment_method, total_gross, total_vat, tip, staff_id | Now |
 | receipt_line | one item on a bill | receipt_id, line_no, item_id, qty, unit_price, discount, void_flag | Now |
 | z_report | one business day | business_date, gross_sales, vat_12, vat_25, card, swish, cash, receipts_count, covers | Now |

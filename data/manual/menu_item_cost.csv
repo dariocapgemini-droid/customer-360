@@ -1,0 +1,35 @@
+item_id,item_name,valid_from,price_incl_vat_sek,vat_rate,net_price_sek,cost_per_portion_sek,food_cost_pct
+A01,Bruschetta al pomodoro,2019-01-12,90,0.12,80.36,23.50,29.2
+A02,Burrata con pomodorini e pesto,2019-01-12,130,0.12,116.07,31.00,26.7
+A03,Vitello tonnato,2019-01-12,140,0.12,125.0,32.50,26.0
+A04,Tagliere di salumi e formaggi,2019-01-12,155,0.12,138.39,41.00,29.6
+A05,Carpaccio di manzo,2019-01-12,140,0.12,125.0,31.50,25.2
+A06,Arancini al ragù (3 st),2019-01-12,100,0.12,89.29,23.00,25.8
+P01,Tagliatelle al ragù bolognese,2019-01-12,170,0.12,151.79,31.50,20.8
+P02,Tortellini in brodo,2019-01-12,180,0.12,160.71,31.00,19.3
+P03,Cacio e pepe,2019-01-12,155,0.12,138.39,31.50,22.8
+P04,Pappardelle al cinghiale,2019-01-12,195,0.12,174.11,34.00,19.5
+P05,"Ravioli di ricotta e spinaci, burro e salvia",2019-01-12,170,0.12,151.79,32.50,21.4
+P06,Linguine alle vongole,2019-01-12,205,0.12,183.04,33.50,18.3
+P07,Risotto ai funghi porcini,2019-01-12,190,0.12,169.64,36.50,21.5
+P08,Spaghetti al pomodoro e basilico,2019-01-12,150,0.12,133.93,24.50,18.3
+S01,Saltimbocca alla romana,2019-01-12,235,0.12,209.82,71.50,34.1
+S02,Ossobuco con gremolata e polenta,2019-01-12,270,0.12,241.07,92.50,38.4
+S03,Pollo alla cacciatora,2019-01-12,210,0.12,187.5,72.50,38.7
+S04,Branzino al forno,2019-01-12,250,0.12,223.21,86.50,38.8
+S05,Tagliata di manzo,2019-01-12,275,0.12,245.54,94.50,38.5
+S06,Melanzane al forno con polenta,2019-01-12,200,0.12,178.57,62.00,34.7
+C01,Patate al rosmarino,2019-01-12,50,0.12,44.64,11.00,24.6
+C02,Insalata verde,2019-01-12,45,0.12,40.18,8.50,21.2
+C03,Focaccia della casa,2019-01-12,35,0.12,31.25,7.00,22.4
+D01,Tiramisù della casa,2019-01-12,90,0.12,80.36,17.00,21.2
+D02,Panna cotta ai frutti di bosco,2019-01-12,85,0.12,75.89,18.50,24.4
+D03,Cannoli siciliani (2 st),2019-01-12,90,0.12,80.36,21.50,26.8
+D04,Affogato al caffè,2019-01-12,70,0.12,62.5,15.50,24.8
+D05,Sorbetto al limone,2019-01-12,70,0.12,62.5,14.00,22.4
+L01,Penne al pomodoro e basilico,2019-01-12,115,0.12,102.68,29.50,28.7
+L02,Spaghetti alla carbonara,2019-01-12,130,0.12,116.07,39.00,33.6
+L03,Tagliatelle al ragù bolognese,2019-01-12,130,0.12,116.07,36.50,31.4
+L04,Lasagna della casa,2019-01-12,130,0.12,116.07,34.50,29.7
+L05,Pollo al limone con patate,2019-01-12,135,0.12,120.54,36.50,30.3
+L06,Insalata caprese con focaccia,2019-01-12,115,0.12,102.68,29.00,28.2

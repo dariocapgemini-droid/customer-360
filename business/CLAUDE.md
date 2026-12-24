@@ -10,7 +10,7 @@ Use the `/business-doc` skill to create or change one.
 - **Language mix (realistic):** menu = Italian names + Swedish + English descriptions; staff handbook & policies = Swedish;
   supplier docs = Swedish (Italian importer partly Italian). Front-matter keys and file names in English.
 - **Prices** in SEK incl. VAT (as on a Swedish menu). VAT: 12% food/non-alcoholic, 25% alcohol.
-- **Allergens** use the EU 14 list; codes in `menu/menu-a-la-carte.md` legend.
+- **Allergens** use the EU 14 list; codes in the `menu/dinner-menu.md` legend. Menus carry a Diet column: VG vegan, V vegetarian, LF lactose-free.
 - Stable IDs (`item_id`, `supplier_id`, `staff_id`) — generators will join on them. Never reuse an ID for something else; retire it.
 - New version of a document (e.g. spring menu) = bump `version`, set `effective_from`, keep history in git.
 
