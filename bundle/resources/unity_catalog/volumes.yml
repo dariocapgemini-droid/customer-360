@@ -1,6 +1,8 @@
 # Unity Catalog volumes (ADR-0006). Volumes hold files, so they live in trattoria_landing (files as delivered)
 # and trattoria_ops (simulator state). Key convention: `<schema key>_<volume>`, e.g. `landing_pos_files`.
 # Each volume points at its schema through a resource reference, so schemas are created first.
+# `prevent_destroy: true`: a deploy or `bundle destroy` that would delete/recreate a volume stops with an error,
+# because deleting a managed volume also deletes its files. Remove the flag on purpose if a volume must go.
 resources:
   volumes:
     landing_pos_files:
@@ -8,22 +10,30 @@ resources:
       catalog_name: trattoria_landing
       schema_name: ${resources.schemas.landing_pos.name}
       volume_type: MANAGED
+      lifecycle:
+        prevent_destroy: true
       comment: "POS exports as delivered"
     landing_booking_files:
       name: files
       catalog_name: trattoria_landing
       schema_name: ${resources.schemas.landing_booking.name}
       volume_type: MANAGED
+      lifecycle:
+        prevent_destroy: true
       comment: "Booking exports as delivered"
     landing_manual_files:
       name: files
       catalog_name: trattoria_landing
       schema_name: ${resources.schemas.landing_manual.name}
       volume_type: MANAGED
+      lifecycle:
+        prevent_destroy: true
       comment: "Owner's CSV/Excel/PDF files (menus, handbook, invoices)"
     ops_simulator_state:
       name: state
       catalog_name: trattoria_ops
       schema_name: ${resources.schemas.ops_simulator.name}
       volume_type: MANAGED
+      lifecycle:
+        prevent_destroy: true
       comment: "Simulation calendar state (state.json)"

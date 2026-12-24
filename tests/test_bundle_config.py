@@ -187,3 +187,10 @@ def test_resource_files_are_split_by_kind_and_included() -> None:
     assert set(_load("bundle/resources/unity_catalog/volumes.yml")["resources"]) == {"volumes"}
     include = _load("bundle/databricks.yml")["include"]
     assert include == ["resources/jobs/*.yml", "resources/unity_catalog/*.yml"]
+
+
+def test_volumes_are_protected_from_destroy() -> None:
+    """Deleting a managed volume deletes its files, so every volume has prevent_destroy."""
+    res = _unity_catalog_resources()
+    for key, vol in res["volumes"].items():
+        assert vol.get("lifecycle", {}).get("prevent_destroy") is True, key
