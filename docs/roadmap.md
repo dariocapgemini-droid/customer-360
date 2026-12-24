@@ -30,7 +30,7 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 - The owner's hand-kept files (staff list, shift plan) live in `data/manual/` and are uploaded to the Volume.
 - Deployed with a Declarative Automation Bundle; the job starts **paused**.
 
-**Later, not now:** a holiday calendar with owner decisions per holiday and a movable weekly day off (ADR-0007, open topic); owner-controlled scenarios.
+**Later, not now:** a holiday calendar with owner decisions per holiday and a movable weekly day off (ADR-0007, open topic); owner reminders on the simulated clock (first: terrace permit, 2019-04-01); owner-controlled scenarios.
 
 **Before building:** walk through [data-discovery.md](data-discovery.md) and the `TODO(owner)` items in `business/` with the owner.
 

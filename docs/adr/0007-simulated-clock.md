@@ -30,6 +30,13 @@ to open (e.g. Easter Monday), the day off moves to another day that week. The ca
 (deterministic, no copying of real data), and the owner's decisions are configuration on the simulated clock, the same
 mechanism as scenarios. Not built yet.
 
+## Open topic: owner reminders on the simulated clock (noted 2026-12-24)
+A reminder is an event on the simulated calendar that tells the owner to decide something. First one: **1 April 2019, terrace
+permit.** The terrace (16 seats) exists but is closed at opening; applying for the municipal outdoor-seating permit takes time,
+so the owner decides in April whether to open it for the season (about May to September). If yes, the terrace adds seats and
+summer demand, and probably one extra waiter. At speed 2, 1 April 2019 is reached about 40 real days after the first run.
+Not built yet: same mechanism as holidays and scenarios (configuration on the simulated clock).
+
 ## Consequences
 - The simulated seven-year bookkeeping retention matters from simulated 2026, a later test of deletion rules.
 - Prices and wages in the business documents are indicative; `TODO(owner)` where 2019 levels matter.
