@@ -20,7 +20,7 @@ Key context (read when relevant):
 
 ## Business baseline (confirmed)
 40 seats · open Tue–Sun, lunch + dinner, **Monday closed** · ~12 staff · ~900 covers/week
-(≈35% lunch / 65% dinner) · avg spend/cover ≈180 SEK weekday lunch (Tue–Fri, fixed-price offer for nearby workers; weekend/holiday lunch uses the dinner menu and is higher), ≈450 SEK dinner · neighbourhood
+(≈35% lunch / 65% dinner) · avg spend/cover ≈180 SEK weekday lunch (Tue–Fri, fixed-price offer for everybody, mainly for nearby workers; weekend/holiday lunch uses the dinner menu and is higher), ≈450 SEK dinner · neighbourhood
 trattoria, fresh pasta, regional Italian · **just opening: Saturday 2019-01-12 on the simulated clock**, no history before it (ADR-0007).
 
 ## Hard rules
