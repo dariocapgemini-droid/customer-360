@@ -12,9 +12,9 @@ lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/menu/
 # Trattoria Vasastan
 ## Pranzo / Lunch / Lunch — Inverno 2019
 
-*Served Tuesday–Sunday at lunch. The price includes salad, focaccia, water and coffee.*
+*Served Tuesday–Friday at lunch (not on bank holidays). The price includes salad, focaccia, water and coffee.*
+**On Saturday, Sunday and bank holidays the lunch service uses the dinner à la carte menu** (`dinner-menu.md`) from 12:00 (owner decision 2026-12-24).
 Dinner has its own à la carte menu (`dinner-menu.md`). Weekly dishes are an option for later (not at opening, see `lunch-weekly-special-template.md`).
-`TODO(owner): same lunch menu on weekends, or à la carte from the dinner menu on Saturday and Sunday?`
 
 | ID | Piatto | Svenska | English | SEK | Allergens | Diet |
 |---|---|---|---|---|---|---|
@@ -29,4 +29,5 @@ Dinner has its own à la carte menu (`dinner-menu.md`). Weekly dishes are an opt
 VAT 12% included. Drinks are not included (soft drinks 30–35 SEK, beer 70 SEK).
 
 ## Simulation notes (not part of the guest-facing document)
+The 180 SEK average is for the standard lunch (Tue–Fri). Weekend and bank-holiday lunch is sold from the dinner menu, so its spend per guest is higher; `TODO(owner): is 180 SEK per cover meant for weekday lunch only?`
 Average lunch spend per guest ≈ 176-180 SEK (without or with weekly specials): dish ~125, plus drink for ~55% of guests (~35) and dessert/extra for ~25% (~70).

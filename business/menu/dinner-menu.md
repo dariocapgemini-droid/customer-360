@@ -13,7 +13,7 @@ lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/menu/
 # Trattoria Vasastan
 ## Cena / Middag / Dinner — Inverno / Vinter / Winter 2019
 
-*Served Tuesday–Sunday from 17:00. Lunch has its own, shorter menu (`lunch-menu.md`).*
+*Served Tuesday–Sunday from 17:00, and at lunch (from 12:00) on Saturday, Sunday and bank holidays. Tuesday–Friday lunch has its own, shorter menu (`lunch-menu.md`).*
 
 *Pasta fresca fatta in casa ogni mattina · Färsk pasta gjord här varje morgon · Fresh pasta made in-house every morning*
 

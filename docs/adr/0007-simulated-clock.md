@@ -28,7 +28,7 @@ Default is Monday closed. For each public holiday or special day the **owner dec
 special hours, or a demand change (e.g. Christmas buffet). If the weekly day off falls on a holiday the restaurant wants
 to open (e.g. Easter Monday), the day off moves to another day that week. The calendar of holidays is computed from rules
 (deterministic, no copying of real data), and the owner's decisions are configuration on the simulated clock, the same
-mechanism as scenarios. Not built yet.
+mechanism as scenarios. Menu rule: on a bank holiday the lunch service uses the dinner menu, like Saturday and Sunday. Not built yet.
 
 ## Open topic: owner reminders on the simulated clock (noted 2026-12-24)
 A reminder is an event on the simulated calendar that tells the owner to decide something. First one: **1 April 2019, terrace
