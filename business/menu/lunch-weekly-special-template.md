@@ -27,4 +27,5 @@ The second dish is optional (some weeks only one special).
 | LW-2019W02-1 | Gnocchi al gorgonzola | Potatisgnocchi, gorgonzolasås, valnötter | 145 | 1, 3, 7, 8 |
 | LW-2019W02-2 | Polpette al sugo | Köttbullar i tomatsås, potatismos | 145 | 1, 3, 7 |
 
-`TODO(owner): who chooses the weekly dishes: you or the head chef?`
+**Status: optional, not used at opening (owner decision 2026-12-24).** The restaurant opens with the standard lunch menu only; weekly dishes can be switched on later.
+`TODO(owner): when to start weekly dishes, and who chooses them: you or the head chef?`
