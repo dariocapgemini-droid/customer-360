@@ -29,5 +29,5 @@ Dinner has its own à la carte menu (`dinner-menu.md`). Weekly dishes are an opt
 VAT 12% included. Drinks are not included (soft drinks 30–35 SEK, beer 70 SEK).
 
 ## Simulation notes (not part of the guest-facing document)
-The 180 SEK average is for the standard lunch (Tue–Fri). Weekend and bank-holiday lunch is sold from the dinner menu, so its spend per guest is higher; `TODO(owner): is 180 SEK per cover meant for weekday lunch only?`
+The 180 SEK average is for the standard weekday lunch (Tue–Fri) only, confirmed by the owner 2026-12-24. It is a quick fixed-price offer for people who work near the restaurant. Weekend and bank-holiday lunch is sold from the dinner menu, so its spend per guest is higher.
 Average lunch spend per guest ≈ 176-180 SEK (without or with weekly specials): dish ~125, plus drink for ~55% of guests (~35) and dessert/extra for ~25% (~70).
