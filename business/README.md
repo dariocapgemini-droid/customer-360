@@ -6,8 +6,9 @@ PDF/DOCX and ingested as unstructured data (see `docs/adr/0002-…`).
 | Document | Type | Language | Status | Feeds (later) |
 |---|---|---|---|---|
 | [profile/restaurant-profile.md](profile/restaurant-profile.md) | profile | en | draft | context for all generators; agent grounding |
-| [menu/menu-a-la-carte.md](menu/menu-a-la-carte.md) | menu | it+sv+en | draft | `menu_item` dimension, POS item list, allergen agent |
-| [menu/lunch-menu-week-template.md](menu/lunch-menu-week-template.md) | template | sv+it | draft | weekly lunch items |
+| [menu/dinner-menu.md](menu/dinner-menu.md) | menu | it+sv+en | draft | `menu_item` dimension (dinner, 28 dishes), POS item list, allergen agent |
+| [menu/lunch-menu.md](menu/lunch-menu.md) | menu | it+sv+en | draft | `menu_item` (lunch, 6 standard dishes) |
+| [menu/lunch-weekly-special-template.md](menu/lunch-weekly-special-template.md) | template | sv+it | draft | weekly lunch specials (1-2 per week) |
 | [menu/drinks-wine-list.md](menu/drinks-wine-list.md) | menu | it+sv | draft | `menu_item` (VAT 25%), beverage cost |
 | [suppliers/supplier-register.md](suppliers/supplier-register.md) | supplier_register | sv | draft | `supplier`, invoice generator (Phase 2) |
 | [staff/staff-roster.md](staff/staff-roster.md) | staff_roster | en | draft | `data/manual/staff.csv`, shifts, labour cost |
