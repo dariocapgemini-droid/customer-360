@@ -53,3 +53,18 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
           BUNDLE_VAR_owner_group: ${{ secrets.OWNER_GROUP }}
+      - name: Upload documents and owner files to the volumes
+        # Plan = .github/scripts/plan_volume_uploads.py (front-matter lakehouse_target + data/manual). Overwrites (ADR-0008).
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/plan_volume_uploads.py > "$RUNNER_TEMP/upload_plan.tsv"
+          while IFS=$'\t' read -r src dest; do
+            databricks fs mkdirs "dbfs:$(dirname "$dest")"
+            databricks fs cp --overwrite "$src" "dbfs:$dest" 2>&1 | sed -E 's/(account_id|workspace_id)=[^,]*/\1=***/g'
+          done < "$RUNNER_TEMP/upload_plan.tsv"
+          echo "Uploaded $(wc -l < "$RUNNER_TEMP/upload_plan.tsv") files"
+        env:
+          DATABRICKS_AUTH_TYPE: oauth-m2m
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
