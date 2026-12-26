@@ -43,3 +43,10 @@
 |---|---|---|
 | `dev` | Databricks Free Edition | Phases 0–6 |
 | `azure` | Company Azure Databricks | Phases 7–8, Neo4j; budget ≈500 SEK/month |
+
+## Testing and CI (ADR-0009)
+- PR check = workflow `PR validate`: jobs `lint_test` (ruff, pytest on a GitHub runner) and `bundle_validate` run in parallel;
+  job `validate` waits for both and is the required check. Deploy runs only after merge and owner approval.
+- Spark tests (when the first PySpark function exists): pytest on the runner, Spark work on serverless compute through
+  Databricks Connect, in a separate approved job that writes only to a test schema.
+
