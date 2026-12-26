@@ -6,7 +6,7 @@ version: 0.1
 effective_from: 2019-01-12
 owner: owner
 status: draft
-lakehouse_target: /Volumes/trattoria_landing/manual/files/
+lakehouse_target: /Volumes/trattoria_landing/manual/files/documents/hr/
 ---
 
 # Staff roster — Trattoria Vasastan
