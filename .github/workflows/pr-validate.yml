@@ -1,7 +1,8 @@
 name: PR validate
 
-# Runs on every pull request to main. Make this check ("validate") required in the
-# branch protection rule so a red check blocks the merge.
+# Runs on every pull request to main. Two checks run in parallel (lint_test, bundle_validate); the job
+# `validate` waits for both and is the ONE check to require in the branch protection rule, so renaming or
+# adding a check above never breaks the rule.
 on:
   pull_request:
     branches: [main]
@@ -10,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  lint_test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +26,11 @@ jobs:
           ruff check .
           ruff format --check .
           pytest -q
+
+  bundle_validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
       - uses: databricks/setup-cli@main
 
@@ -42,3 +48,14 @@ jobs:
           DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
           BUNDLE_VAR_owner_group: ${{ secrets.OWNER_GROUP }}
+
+  # The single required check. Fails if either parallel job failed or was cancelled.
+  validate:
+    if: ${{ always() }}
+    needs: [lint_test, bundle_validate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All checks must pass
+        run: |
+          echo "lint_test=${{ needs.lint_test.result }} bundle_validate=${{ needs.bundle_validate.result }}"
+          test "${{ needs.lint_test.result }}" = "success" && test "${{ needs.bundle_validate.result }}" = "success"
