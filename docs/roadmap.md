@@ -47,3 +47,4 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-19 | Unity Catalog assets created by the bundle (fallback: one catalog, prefixed schemas) | [ADR-0005](adr/0005-unity-catalog-assets-via-bundle.md) |
 | 2026-12-19 | Four catalogs (landing, sources, dataproducts, ops) instead of medallion schemas; core/composite data products | [ADR-0006](adr/0006-catalog-structure.md) |
 | 2026-12-23 | Simulated clock: opening 2019-01-12, 2 sim days per real day, business time vs load time, scenarios off by default | [ADR-0007](adr/0007-simulated-clock.md) |
+| 2026-12-24 | Deploy job uploads business documents and owner files to the manual landing volume (overwrite) | [ADR-0008](adr/0008-upload-owner-files-on-deploy.md) |

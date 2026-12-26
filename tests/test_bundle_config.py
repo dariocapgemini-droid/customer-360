@@ -198,3 +198,10 @@ def test_pr_checks_run_in_parallel_behind_one_required_gate() -> None:
     assert "always()" in str(jobs["validate"]["if"]), (
         "gate must also run (and fail) when a job fails"
     )
+
+
+def test_volumes_are_protected_from_destroy() -> None:
+    """Deleting a managed volume deletes its files, so every volume has prevent_destroy."""
+    res = _unity_catalog_resources()
+    for key, vol in res["volumes"].items():
+        assert vol.get("lifecycle", {}).get("prevent_destroy") is True, key
