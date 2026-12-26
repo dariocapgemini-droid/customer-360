@@ -58,7 +58,8 @@ databricks bundle validate -t dev          # user runs locally (container can't 
 1. Explore (read the relevant docs/code) → 2. Plan (ask the owner if it's a big decision) →
 3. Build small on a branch → 4. Verify (tests, validate) → 5. Update `docs/roadmap.md` / add an ADR →
 6. Commit + push the branch → 7. Open a PR to `main` using `.github/pull_request_template.md`,
-   **only when the owner asks for one**. If a PR is already open, new commits go to that PR's branch: never open another PR.
+   **only if no other PR is open** (check with `gh api repos/{owner}/{repo}/pulls?state=open`). If a PR is already open,
+   new commits go to that PR's branch: never open a second one.
    Before telling the owner to merge, check that the PR's last commit is the latest one; after a merge, push nothing more to that branch.
    **The PR description is where teaching happens**: explain the technical concepts and a reading order.
    Don't add learning docs to the repo unless the owner asks for one. The owner reviews and merges.
