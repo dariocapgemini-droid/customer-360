@@ -187,3 +187,14 @@ def test_resource_files_are_split_by_kind_and_included() -> None:
     assert set(_load("bundle/resources/unity_catalog/volumes.yml")["resources"]) == {"volumes"}
     include = _load("bundle/databricks.yml")["include"]
     assert include == ["resources/jobs/*.yml", "resources/unity_catalog/*.yml"]
+
+
+def test_pr_checks_run_in_parallel_behind_one_required_gate() -> None:
+    jobs = _load(".github/workflows/pr-validate.yml")["jobs"]
+    assert {"lint_test", "bundle_validate", "validate"} <= set(jobs)
+    for name in ("lint_test", "bundle_validate"):
+        assert "needs" not in jobs[name], f"{name} must run in parallel, not wait for another job"
+    assert set(jobs["validate"]["needs"]) == {"lint_test", "bundle_validate"}
+    assert "always()" in str(jobs["validate"]["if"]), (
+        "gate must also run (and fail) when a job fails"
+    )
