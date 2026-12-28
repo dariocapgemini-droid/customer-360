@@ -26,12 +26,12 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 - Simulated time: 1 real day = 2 restaurant days. Job runs 4×/day (Europe/Stockholm):
   06:00 Day A lunch · 12:00 Day A dinner · 18:00 Day B lunch · 00:00 Day B dinner. Mondays are skipped (closed).
 - The simulated calendar starts on **Saturday 2019-01-12** (ADR-0007) and is kept in `state.json` (volume `trattoria_ops.simulator.state`), with the speed as a setting, so runs advance correctly and idempotently.
-- **Built (calendar):** `bundle/src/tick.py` advances the calendar (first service Saturday 2019-01-12 lunch, Monday skipped, `speed` setting with carry-over, stops when it catches up with the real date, state written last), tested in `tests/test_sim_clock.py`. The job is still paused.
+- **Built (calendar):** `bundle/src/tick.py` advances the calendar (first service Saturday 2019-01-12 lunch, Monday skipped, `speed` setting with carry-over, stops when it catches up with the real date, state written last), tested in `tests/test_sim_clock.py`. Opening days: holidays from `opening_exception.csv` (closed/dinner-only, moved day off) and weekly plans by ISO week number in `weekly_opening/`. The job is still paused.
 - Each run produces that service's exports: POS receipts, reservations/no-shows, staff shifts, a few reviews.
 - The owner's hand-kept files (staff list, shift plan) live in `data/manual/` and are uploaded to the Volume.
 - Deployed with a Declarative Automation Bundle; the job starts **paused**.
 
-**Later, not now:** a holiday calendar with owner decisions per holiday and a movable weekly day off (ADR-0007, open topic); owner reminders on the simulated clock (first: terrace permit, 2019-04-01); owner-controlled scenarios.
+**Later, not now:** owner reminders on the simulated clock (first: terrace permit, 2019-04-01); owner-controlled scenarios.
 
 **Before building:** walk through [data-discovery.md](data-discovery.md) and the `TODO(owner)` items in `business/` with the owner.
 

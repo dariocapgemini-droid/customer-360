@@ -51,4 +51,5 @@ Weekday lunch (Tue–Fri) is not served on holidays; on Saturdays, Sundays and h
 ## Simulation notes (not part of the guest-facing document)
 The holiday dates are computed from rules (Easter formula), so the simulation is deterministic; the decisions are configuration
 (`generators/swedish_holidays.py`, table `DECISIONS`) written to `data/manual/opening_exception.csv` for 2019-2028.
-The calendar in `bundle/src/tick.py` does not read the file yet (next step, after the owner has reviewed the table).
+The calendar in `bundle/src/tick.py` reads the file (`/Volumes/trattoria_landing/manual/files/opening_exception.csv`, uploaded on deploy) after the Monday rule, so closed days are never simulated.
+For shift planning it writes the opening days of the service's **ISO week and of the coming week** to `weekly_opening/<year>-W<week>.csv` in the ops state volume. Week numbers are the Swedish ones (ISO 8601: weeks start on Monday, week 1 holds the first Thursday).

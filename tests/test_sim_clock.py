@@ -1,5 +1,6 @@
 """The simulated calendar (bundle/src/tick.py, ADR-0007)."""
 
+import csv
 import importlib.util
 import json
 from datetime import date, datetime
@@ -138,3 +139,95 @@ def test_a_failing_generator_leaves_no_marker_and_no_state(tmp_path: Path) -> No
     with pytest.raises(RuntimeError):
         tick.tick(tmp_path / "state.json", LATE, [failing])
     assert not (tmp_path / "service_markers").exists()
+
+
+# --- holidays, moved day off and week plans (opening_exception.csv) ---
+
+EXCEPTIONS = tick.load_exceptions(ROOT / "data" / "manual" / "opening_exception.csv")
+
+
+def _sequence_with_holidays(count: int, start: dict | None = None) -> list[tuple[str, str]]:
+    state, out = {**tick.initial_state(), **(start or {})}, []
+    while len(out) < count:
+        state, done = tick.advance(state, LATE, EXCEPTIONS)
+        out += [(d.isoformat(), s) for d, s in done]
+    return out[:count]
+
+
+def test_normal_days_follow_the_weekly_pattern() -> None:
+    assert tick.day_plan(date(2019, 1, 15), EXCEPTIONS).services == ["lunch", "dinner"]
+    plan = tick.day_plan(date(2019, 1, 14), EXCEPTIONS)
+    assert plan.services == [] and plan.reason == "weekly day off"
+
+
+def test_closed_holidays_are_skipped() -> None:
+    seq = _sequence_with_holidays(8, {"next": {"date": "2019-12-22", "service": "lunch"}})
+    days = {d for d, _ in seq}
+    assert "2019-12-24" not in days and "2019-12-25" not in days
+    assert ("2019-12-23", "lunch") not in seq, "Monday 23 December is the weekly day off"
+    assert seq[:3] == [("2019-12-22", "lunch"), ("2019-12-22", "dinner"), ("2019-12-26", "dinner")]
+
+
+def test_dinner_only_day_has_no_lunch_and_the_day_off_moves() -> None:
+    seq = _sequence_with_holidays(6, {"next": {"date": "2019-04-20", "service": "lunch"}})
+    assert ("2019-04-22", "lunch") not in seq
+    assert ("2019-04-22", "dinner") in seq, "Easter Monday is open for dinner"
+    assert not any(d == "2019-04-23" for d, _ in seq), "the moved day off is Tuesday 23 April"
+    assert tick.day_plan(date(2019, 4, 23), EXCEPTIONS).reason.startswith("weekly day off moved")
+
+
+def test_midsummer_is_closed_for_two_days() -> None:
+    for day in (date(2019, 6, 21), date(2019, 6, 22)):
+        assert tick.day_plan(day, EXCEPTIONS).services == []
+    assert tick.day_plan(date(2019, 6, 23), EXCEPTIONS).services == ["lunch", "dinner"]
+
+
+def test_a_missing_exceptions_file_is_an_error(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        tick.load_exceptions(tmp_path / "nope.csv")
+
+
+def test_week_numbers_are_iso_swedish_weeks() -> None:
+    assert tick.iso_week(date(2019, 1, 12)) == (2019, 2)  # opening Saturday is in week 2
+    assert tick.iso_week(date(2019, 1, 7)) == (2019, 2)  # Monday starts the week
+    assert tick.iso_week(date(2018, 12, 31)) == (2019, 1)  # week 1 can begin in December
+    assert tick.iso_week(date(2021, 1, 3)) == (2020, 53)
+    assert tick.week_days(2019, 2)[0] == date(2019, 1, 7)
+
+
+def test_week_plan_file_lists_seven_days_with_notes(tmp_path: Path) -> None:
+    target = tick.write_week_plan(tmp_path, 2019, 17, EXCEPTIONS)  # Easter week 2019
+    assert target.name == "2019-W17.csv"
+    rows = list(csv.DictReader(open(target, encoding="utf-8")))
+    assert [r["weekday"] for r in rows] == [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+    ]
+    by_date = {r["date"]: r for r in rows}
+    assert (
+        by_date["2019-04-22"]["open_lunch"] == "false"
+        and by_date["2019-04-22"]["open_dinner"] == "true"
+    )
+    assert by_date["2019-04-23"]["open_dinner"] == "false"
+    assert by_date["2019-04-22"]["note"].startswith("Easter Monday")
+    week16 = tick.write_week_plan(tmp_path, 2019, 16, EXCEPTIONS)  # Easter Eve and Easter Sunday
+    with open(week16, encoding="utf-8") as f:
+        by_date = {r["date"]: r for r in csv.DictReader(f)}
+    assert by_date["2019-04-20"]["open_lunch"] == "true"
+    assert by_date["2019-04-21"]["note"].startswith("Easter Sunday")
+
+
+def test_tick_writes_this_and_next_week_plans(tmp_path: Path) -> None:
+    tick.tick(tmp_path / "state.json", LATE, [], EXCEPTIONS)
+    plans = sorted(p.name for p in (tmp_path / "weekly_opening").iterdir())
+    assert plans == ["2019-W02.csv", "2019-W03.csv"]
+
+
+def test_days_before_opening_are_closed_in_the_week_plan() -> None:
+    plan = tick.day_plan(date(2019, 1, 11), EXCEPTIONS)
+    assert plan.services == [] and plan.reason == "before opening"
