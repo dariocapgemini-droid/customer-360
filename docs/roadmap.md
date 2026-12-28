@@ -48,3 +48,5 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-19 | Four catalogs (landing, sources, dataproducts, ops) instead of medallion schemas; core/composite data products | [ADR-0006](adr/0006-catalog-structure.md) |
 | 2026-12-23 | Simulated clock: opening 2019-01-12, 2 sim days per real day, business time vs load time, scenarios off by default | [ADR-0007](adr/0007-simulated-clock.md) |
 | 2026-12-24 | Deploy job uploads business documents and owner files to the manual landing volume (overwrite) | [ADR-0008](adr/0008-upload-owner-files-on-deploy.md) |
+| 2026-12-28 | Payments and tips modelled as one-to-many payments per receipt | [ADR-0010](adr/0010-payments-and-tips-model.md) |
+| 2026-12-28 | Food cost computed from recipe lines and ingredient prices; waste log + monthly stocktake | [ADR-0011](adr/0011-recipes-and-ingredient-model.md) |

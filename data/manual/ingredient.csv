@@ -1,0 +1,82 @@
+ingredient_id,name,category,unit,supplier_id,pack,pack_qty,pack_price_sek,unit_price_sek,edible_yield,vat_rate,allergens,valid_from
+egg,"Ägg, frigående",egg,st,SUP01,kartong 180 st,180,432,2.40,1.0,0.12,3,2019-01-12
+cream_36,Grädde 36%,dairy,l,SUP01,1 l,1,34,34.00,1.0,0.12,7,2019-01-12
+milk_3,Mjölk 3%,dairy,l,SUP01,1 l,1,11,11.00,1.0,0.12,7,2019-01-12
+butter,Smör,dairy,kg,SUP01,500 g,0.5,40,80.00,1.0,0.12,7,2019-01-12
+mozzarella,Mozzarella,dairy,kg,SUP01,1 kg,1,72,72.00,1.0,0.12,7,2019-01-12
+ricotta,Ricotta,dairy,kg,SUP01,"1,5 kg",1.5,90,60.00,1.0,0.12,7,2019-01-12
+mascarpone,Mascarpone,dairy,kg,SUP01,500 g,0.5,40,80.00,1.0,0.12,7,2019-01-12
+beef_mince,Nötfärs 10%,meat,kg,SUP01,1 kg,1,84,84.00,0.92,0.12,,2019-01-12
+pork_mince,Fläskfärs,meat,kg,SUP01,1 kg,1,62,62.00,0.92,0.12,,2019-01-12
+veal_shank,Kalvlägg,meat,kg,SUP01,per kg,1,151,151.00,0.92,0.12,,2019-01-12
+veal_escalope,"Kalvfilé/ytterfilé, skivad",meat,kg,SUP01,per kg,1,195,195.00,0.92,0.12,,2019-01-12
+veal_topside,Kalv innanlår,meat,kg,SUP01,per kg,1,160,160.00,0.92,0.12,,2019-01-12
+chicken_legs,Kycklingben,meat,kg,SUP01,per kg,1,46,46.00,0.92,0.12,,2019-01-12
+beef_sirloin,Ryggbiff,meat,kg,SUP01,per kg,1,215,215.00,0.92,0.12,,2019-01-12
+beef_tenderloin,Oxfilé,meat,kg,SUP01,per kg,1,320,320.00,0.92,0.12,,2019-01-12
+wild_boar,"Vildsvin, gryta",meat,kg,SUP01,per kg,1,120,120.00,0.92,0.12,,2019-01-12
+beef_stock,"Köttbuljong, flytande",meat,l,SUP01,1 l,1,6,6.00,0.92,0.12,9,2019-01-12
+veg_stock,"Grönsaksbuljong, flytande",veg,l,SUP01,1 l,1,5.5,5.50,0.88,0.12,9,2019-01-12
+mayonnaise,Majonnäs,egg,kg,SUP01,5 kg,5,200,40.00,1.0,0.12,3 10,2019-01-12
+rapeseed_oil,Rapsolja (fritering),other,l,SUP01,10 l,10,220,22.00,1.0,0.12,,2019-01-12
+breadcrumbs,Ströbröd,dry,kg,SUP01,5 kg,5,110,22.00,1.0,0.12,1,2019-01-12
+sugar,Socker,dry,kg,SUP01,2 kg,2,26,13.00,1.0,0.12,,2019-01-12
+passata,Passata,veg,kg,SUP01,5 kg,5,70,14.00,0.88,0.12,,2019-01-12
+tomato_canned,"Tomater, hela skalade, konserv",veg,kg,SUP01,"2,5 kg",2.5,42,16.80,0.88,0.12,,2019-01-12
+polenta,Polentamjöl,dry,kg,SUP01,5 kg,5,90,18.00,1.0,0.12,,2019-01-12
+cocoa,Kakao,dry,kg,SUP01,1 kg,1,70,70.00,1.0,0.12,,2019-01-12
+flour_00,Mjöl tipo 00,dry,kg,SUP02,säck 25 kg,25,316,12.64,1.0,0.12,1,2019-01-12
+semola,Semola rimacinata,dry,kg,SUP02,säck 25 kg,25,438,17.52,1.0,0.12,1,2019-01-12
+pasta_penne_dry,"Penne, torkad",dry,kg,SUP02,5 kg,5,120,24.00,1.0,0.12,1,2019-01-12
+pasta_spaghetti_dry,"Spaghetti, torkad",dry,kg,SUP02,5 kg,5,120,24.00,1.0,0.12,1,2019-01-12
+pasta_linguine_dry,"Linguine, torkad",dry,kg,SUP02,5 kg,5,130,26.00,1.0,0.12,1,2019-01-12
+parmigiano,Parmigiano Reggiano 24 mån,dairy,kg,SUP02,ca 1 kg,1,212,212.00,0.95,0.12,7,2019-01-12
+pecorino,Pecorino Romano DOP,dairy,kg,SUP02,ca 1 kg,1,176,176.00,0.95,0.12,7,2019-01-12
+burrata,"Burrata, 125 g",dairy,kg,SUP02,125 g,0.125,30,240.00,1.0,0.12,7,2019-01-12
+guanciale,Guanciale,meat,kg,SUP02,ca 1 kg,1,196,196.00,0.92,0.12,,2019-01-12
+prosciutto_crudo,Prosciutto crudo,meat,kg,SUP02,ca 7 kg,7,1330,190.00,0.92,0.12,,2019-01-12
+mortadella,Mortadella,meat,kg,SUP02,ca 3 kg,3,276,92.00,0.92,0.12,,2019-01-12
+coppa_salami,Coppa och salame,meat,kg,SUP02,per kg,1,170,170.00,0.92,0.12,,2019-01-12
+evoo,Extra vergine olivolja,other,l,SUP02,dunk 5 l,5,396,79.20,1.0,0.12,,2019-01-12
+balsamic,Balsamvinäger,other,l,SUP02,1 l,1,58,58.00,1.0,0.12,12,2019-01-12
+wine_vinegar,"Vinäger, vitt vin",other,l,SUP02,1 l,1,18,18.00,1.0,0.12,12,2019-01-12
+wine_white_cooking,Vitt vin (matlagning),other,l,SUP02,"flaska 0,75 l",0.75,28,37.33,1.0,0.25,12,2019-01-12
+wine_red_cooking,Rött vin (matlagning),other,l,SUP02,"flaska 0,75 l",0.75,31,41.33,1.0,0.25,12,2019-01-12
+porcini_dried,"Stensopp, torkad",veg,kg,SUP02,500 g,0.5,320,640.00,0.88,0.12,,2019-01-12
+pistachio,Pistagenötter,dry,kg,SUP02,1 kg,1,250,250.00,1.0,0.12,8,2019-01-12
+pesto_basil,Pesto alla genovese,other,kg,SUP02,1 kg,1,95,95.00,1.0,0.12,7 8,2019-01-12
+capers,Kapris,other,kg,SUP02,1 kg,1,70,70.00,1.0,0.12,,2019-01-12
+olives,Oliver,other,kg,SUP02,2 kg,2,116,58.00,1.0,0.12,,2019-01-12
+tuna_oil,Tonfisk i olivolja,fish,kg,SUP02,"1,7 kg",1.7,204,120.00,1.0,0.12,4,2019-01-12
+fig_jam,Fikonmarmelad,other,kg,SUP02,1 kg,1,48,48.00,1.0,0.12,12,2019-01-12
+arborio,Risotto Arborio,dry,kg,SUP02,5 kg,5,150,30.00,1.0,0.12,,2019-01-12
+cannoli_shell,Cannoliskal,dry,st,SUP02,kartong 40 st,40,180,4.50,1.0,0.12,1 3,2019-01-12
+savoiardi,Savoiardi,dry,kg,SUP02,1 kg,1,60,60.00,1.0,0.12,1 3,2019-01-12
+espresso_beans,Espressobönor,dry,kg,SUP02,1 kg,1,130,130.00,1.0,0.12,,2019-01-12
+vanilla_ice_cream,Vaniljglass,dairy,l,SUP02,5 l,5,240,48.00,1.0,0.12,3 7,2019-01-12
+forest_berries,"Skogsbär, frysta",veg,kg,SUP02,1 kg,1,70,70.00,0.88,0.12,,2019-01-12
+agar,Agar-agar,dry,kg,SUP02,100 g,0.1,40,400.00,1.0,0.12,,2019-01-12
+vanilla_pod,Vaniljstång,other,st,SUP02,per st,1,12,12.00,1.0,0.12,,2019-01-12
+dijon_mustard,Dijonsenap,other,kg,SUP02,1 kg,1,45,45.00,1.0,0.12,10,2019-01-12
+tomatoes,"Tomater, kvist",veg,kg,SUP03,5 kg,5,150,30.00,0.88,0.12,,2019-01-12
+cherry_tomatoes,Körsbärstomater,veg,kg,SUP03,1 kg,1,45,45.00,0.88,0.12,,2019-01-12
+basil,Basilika,veg,kg,SUP03,per kg,1,140,140.00,0.88,0.12,,2019-01-12
+rosemary,Rosmarin,veg,kg,SUP03,per kg,1,120,120.00,0.88,0.12,,2019-01-12
+sage,Salvia,veg,kg,SUP03,per kg,1,130,130.00,0.88,0.12,,2019-01-12
+parsley,Persilja,veg,kg,SUP03,per kg,1,90,90.00,0.88,0.12,,2019-01-12
+chili,Chili,veg,kg,SUP03,per kg,1,60,60.00,0.88,0.12,,2019-01-12
+rocket,Ruccola,veg,kg,SUP03,per kg,1,85,85.00,0.88,0.12,,2019-01-12
+salad_mix,Salladsmix,veg,kg,SUP03,per kg,1,55,55.00,0.88,0.12,,2019-01-12
+spinach,Spenat,veg,kg,SUP03,per kg,1,36,36.00,0.88,0.12,,2019-01-12
+lemon,Citron,veg,kg,SUP03,per kg,1,24,24.00,0.88,0.12,,2019-01-12
+aubergine,Aubergine,veg,kg,SUP03,per kg,1,28,28.00,0.88,0.12,,2019-01-12
+potatoes,Potatis,veg,kg,SUP03,15 kg,15,165,11.00,0.88,0.12,,2019-01-12
+onion,Gul lök,veg,kg,SUP03,10 kg,10,90,9.00,0.88,0.12,,2019-01-12
+carrot,Morötter,veg,kg,SUP03,10 kg,10,90,9.00,0.88,0.12,,2019-01-12
+celery_stalk,Stjälkselleri,veg,kg,SUP03,per kg,1,22,22.00,0.88,0.12,9,2019-01-12
+garlic,Vitlök,veg,kg,SUP03,per kg,1,55,55.00,0.88,0.12,,2019-01-12
+sea_bass,"Havsabborre, hel",fish,kg,SUP04,per kg,1,172,172.00,1.0,0.12,4,2019-01-12
+vongole,Vongole,fish,kg,SUP04,per kg,1,132,132.00,1.0,0.12,14,2019-01-12
+sourdough_loaf,Surdegsbröd,bakery,st,SUP05,1 st,1,33.6,33.60,1.0,0.12,1,2019-01-12
+focaccia_base,Focacciabas,bakery,kg,SUP05,per kg,1,38,38.00,1.0,0.12,1,2019-01-12
+kitchen_allowance,"Kitchen allowance: oil, butter, herbs, salt, garnish (1 unit = 1 SEK)",other,st,SUP01,1 unit,1,1,1.00,1.0,0.12,,2019-01-12
