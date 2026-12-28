@@ -17,8 +17,9 @@ from __future__ import annotations
 
 import csv
 import os
+import random
 from collections.abc import Callable
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Protocol
 
@@ -33,6 +34,13 @@ PLAN_COLUMNS = [
     "shift_start", "shift_end", "planned_hours", "note",
 ]  # fmt: skip
 UNFILLED = "UNFILLED"
+SICK_RATE, NO_SHOW_RATE, LATE_RATE = 0.03, 0.005, 0.05
+OVERTIME_MINUTES = (0, 0, 0, 0, 0, 0, 0, 15, 30, 60)  # one is drawn per shift
+PLAN_WEEKS_AHEAD = (0, 1, 2)  # the plan is published two weeks ahead
+ACTUAL_COLUMNS = [
+    "sim_date", "service", "staff_id", "role", "department", "status", "planned_start",
+    "planned_end", "actual_start", "actual_end", "worked_hours", "replaces_staff_id", "note",
+]  # fmt: skip
 SERVICE_ORDER = {"lunch": 0, "dinner": 1}
 
 
@@ -204,3 +212,122 @@ def write_plan(folder: Path, year: int, week: int, rows: list[dict]) -> Path:
         writer.writerows(rows)
     os.replace(tmp, target)
     return target
+
+
+def _stamp(day: date, hhmm: str, minutes: int = 0) -> datetime:
+    hours, mins = hhmm.split(":")
+    return datetime(day.year, day.month, day.day, int(hours), int(mins)) + timedelta(
+        minutes=minutes
+    )
+
+
+def actual_shifts(
+    day: date, service: str, plan: list[dict], staff: list[dict], seed: str | None = None
+) -> list[dict]:
+    """What really happened in one service: sick days, replacements, late starts, overtime.
+
+    Business times (Europe/Stockholm, no zone). The random draws come from a generator seeded with
+    the simulated date and service, so a retry gives exactly the same rows.
+    """
+    rng = random.Random(seed or f"{day.isoformat()}-{service}-shift_actual")
+    planned = [r for r in plan if r["sim_date"] == day.isoformat() and r["service"] == service]
+    working_today = {r["staff_id"] for r in plan if r["sim_date"] == day.isoformat()}
+    by_id = {p["staff_id"]: p for p in staff}
+    rows: list[dict] = []
+
+    def make(base: dict, staff_id: str, status: str, worked: bool, **extra: str) -> dict:
+        person = by_id.get(staff_id, {})
+        start = _stamp(day, base["shift_start"])
+        end = _stamp(day, base["shift_end"])
+        row = {
+            "sim_date": day.isoformat(), "service": service, "staff_id": staff_id,
+            "role": person.get("role", base["role"]),
+            "department": base["department"], "status": status,
+            "planned_start": start.isoformat(timespec="minutes"),
+            "planned_end": end.isoformat(timespec="minutes"),
+            "actual_start": "", "actual_end": "", "worked_hours": 0.0,
+            "replaces_staff_id": "", "note": "",
+        }  # fmt: skip
+        if worked:
+            late = rng.choice((10, 15, 20)) if rng.random() < LATE_RATE else 0
+            over = rng.choice(OVERTIME_MINUTES)
+            begin, finish = start + timedelta(minutes=late), end + timedelta(minutes=over)
+            row["actual_start"] = begin.isoformat(timespec="minutes")
+            row["actual_end"] = finish.isoformat(timespec="minutes")
+            row["worked_hours"] = round((finish - begin).total_seconds() / 3600, 2)
+            row["note"] = ", ".join(
+                n
+                for n in (
+                    f"late {late} min" if late else "",
+                    f"overtime {over} min" if over else "",
+                )
+                if n
+            )
+        row.update(extra)
+        return row
+
+    for base in planned:
+        staff_id = base["staff_id"]
+        if staff_id == UNFILLED:
+            rows.append(make(base, UNFILLED, "unfilled", False, note="nobody planned"))
+            continue
+        draw = rng.random()
+        if draw < SICK_RATE and staff_id != "ST01":
+            rows.append(make(base, staff_id, "sick", False))
+            cover = [
+                p
+                for p in staff
+                if p["contract_type"] == "on_call"
+                and p["department"] == base["department"]
+                and p["staff_id"] not in working_today
+                and _available(p, day, service)
+            ]
+            if cover:
+                chosen = rng.choice(sorted(cover, key=lambda p: p["staff_id"]))
+                working_today.add(chosen["staff_id"])
+                rows.append(
+                    make(base, chosen["staff_id"], "replacement", True, replaces_staff_id=staff_id)
+                )
+        elif draw < SICK_RATE + NO_SHOW_RATE and staff_id != "ST01":
+            rows.append(make(base, staff_id, "no_show", False))
+        else:
+            rows.append(make(base, staff_id, "worked", True))
+    return rows
+
+
+def write_actual(folder: Path, day: date, service: str, rows: list[dict]) -> Path:
+    """One CSV per simulated service; the name holds date and service, so a retry overwrites."""
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"{day.isoformat()}_{service}_shift_actual.csv"
+    tmp = target.with_suffix(".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=ACTUAL_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(tmp, target)
+    return target
+
+
+def make_generator(
+    landing_manual: Path,
+    staff: list[dict],
+    requirements: list[dict],
+    opening: Callable[[date], DayLike],
+) -> Callable[[date, str], None]:
+    """The hook the tick calls for each simulated service (see tick.GENERATORS)."""
+
+    def generate(day: date, service: str) -> None:
+        year, week, _ = day.isocalendar()
+        for ahead in PLAN_WEEKS_AHEAD:  # plans for this week and the next two (same every run)
+            plan_year, plan_week_no, _ = (day + timedelta(days=7 * ahead)).isocalendar()
+            rows = plan_week(plan_year, plan_week_no, staff, requirements, opening)
+            write_plan(landing_manual / "shift_plan", plan_year, plan_week_no, rows)
+        this_week = plan_week(year, week, staff, requirements, opening)
+        write_actual(
+            landing_manual / "shift_actual",
+            day,
+            service,
+            actual_shifts(day, service, this_week, staff),
+        )
+
+    return generate

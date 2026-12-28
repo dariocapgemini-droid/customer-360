@@ -27,6 +27,7 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
   06:00 Day A lunch · 12:00 Day A dinner · 18:00 Day B lunch · 00:00 Day B dinner. Mondays are skipped (closed).
 - The simulated calendar starts on **Saturday 2019-01-12** (ADR-0007) and is kept in `state.json` (volume `trattoria_ops.simulator.state`), with the speed as a setting, so runs advance correctly and idempotently.
 - **Built (calendar):** `bundle/src/tick.py` advances the calendar (first service Saturday 2019-01-12 lunch, Monday skipped, `speed` setting with carry-over, stops when it catches up with the real date, state written last), tested in `tests/test_sim_clock.py`. Opening days: holidays from `opening_exception.csv` (closed/dinner-only, moved day off) and weekly plans by ISO week number in `weekly_opening/`. The job is still paused.
+- **Built (shifts, ADR-0012):** `bundle/src/shifts.py` plans each ISO week from the opening days and `staffing_requirement.csv`, publishes it two weeks ahead (`shift_plan/`), and writes worked shifts per service (`shift_actual/`: sickness, replacements, overtime).
 - Each run produces that service's exports: POS receipts, reservations/no-shows, staff shifts, a few reviews.
 - The owner's hand-kept files (staff list, shift plan) live in `data/manual/` and are uploaded to the Volume.
 - Deployed with a Declarative Automation Bundle; the job starts **paused**.
@@ -51,3 +52,4 @@ Cross-cutting, all phases: Unity Gateway (`ug claude`) in the terminal/VS Code w
 | 2026-12-24 | Deploy job uploads business documents and owner files to the manual landing volume (overwrite) | [ADR-0008](adr/0008-upload-owner-files-on-deploy.md) |
 | 2026-12-28 | Payments and tips modelled as one-to-many payments per receipt | [ADR-0010](adr/0010-payments-and-tips-model.md) |
 | 2026-12-28 | Food cost computed from recipe lines and ingredient prices; waste log + monthly stocktake | [ADR-0011](adr/0011-recipes-and-ingredient-model.md) |
+| 2026-12-28 | Shifts: weekly plan published two weeks ahead + actual shifts per service (plan vs actual) | [ADR-0012](adr/0012-shift-plan-and-actual-shifts.md) |

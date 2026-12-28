@@ -31,13 +31,14 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Europe/Stockholm")
 OPENING_DATE = date(2019, 1, 12)  # Saturday
 SERVICES = ("lunch", "dinner")
+WEEKDAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 WEEKLY_DAY_OFF = 0  # Monday (date.weekday(): Monday = 0)
 SERVICE_END = {"lunch": time(15, 0), "dinner": time(23, 0)}  # latest closing, see the opening hours
 RUNS_PER_REAL_DAY = 4
 SERVICES_PER_SIM_DAY = 2
 DEFAULT_SPEED = 2
 DEFAULT_STATE_PATH = "/Volumes/trattoria_ops/simulator/state/state.json"
-DEFAULT_EXCEPTIONS_PATH = "/Volumes/trattoria_landing/manual/files/opening_exception.csv"
+DEFAULT_LANDING_MANUAL = "/Volumes/trattoria_landing/manual/files"
 MAX_CLOSED_RUN = 14  # days; more closed days in a row means broken configuration
 
 Service = tuple[date, str]
@@ -193,10 +194,20 @@ def write_week_plan(
         )
         for day in week_days(year, week):
             plan = day_plan(day, exceptions)
+            weekday = WEEKDAY_NAMES[day.weekday()]
+            lunch, dinner = str(plan.open_lunch).lower(), str(plan.open_dinner).lower()
             writer.writerow(
-                [year, week, day.isoformat(), day.strftime("%A"), str(plan.open_lunch).lower(),
-                 str(plan.open_dinner).lower(), plan.demand_factor, plan.reason]
-            )  # fmt: skip
+                [
+                    year,
+                    week,
+                    day.isoformat(),
+                    weekday,
+                    lunch,
+                    dinner,
+                    plan.demand_factor,
+                    plan.reason,
+                ]
+            )
     os.replace(tmp, target)
     return target
 
@@ -220,7 +231,7 @@ def write_marker(folder: Path, day: date, service: str, now: datetime) -> None:
     marker = {
         "sim_date": day.isoformat(),
         "service": service,
-        "weekday": day.strftime("%A"),
+        "weekday": WEEKDAY_NAMES[day.weekday()],
         "written_at_utc": now.astimezone(UTC).isoformat(timespec="seconds"),
     }
     folder.mkdir(parents=True, exist_ok=True)
@@ -243,8 +254,7 @@ def tick(
         for generate in GENERATORS if generators is None else generators:
             generate(day, service)
         write_marker(path.parent / "service_markers", day, service, now)
-        year, week = iso_week(day)
-        for plan_day in (day, day + timedelta(days=7)):  # this week and the coming week
+        for plan_day in (day + timedelta(days=7 * n) for n in range(3)):  # this week and two ahead
             plan_year, plan_week = iso_week(plan_day)
             write_week_plan(path.parent / "weekly_opening", plan_year, plan_week, exceptions)
     write_state(path, new_state)
@@ -252,12 +262,23 @@ def tick(
 
 
 def main() -> None:
+    import sys
+
+    sys.path.insert(
+        0, str(Path(__file__).resolve().parent)
+    )  # shifts.py is deployed next to this file
+    import shifts
+
     path = Path(os.environ.get("SIM_STATE_PATH", DEFAULT_STATE_PATH))
-    exceptions = load_exceptions(
-        Path(os.environ.get("SIM_EXCEPTIONS_PATH", DEFAULT_EXCEPTIONS_PATH))
-    )
+    landing = Path(os.environ.get("SIM_LANDING_MANUAL", DEFAULT_LANDING_MANUAL))
+    exceptions = load_exceptions(landing / "opening_exception.csv")
+    staff = shifts.load_csv(landing / "staff.csv")
+    requirements = shifts.load_csv(landing / "staffing_requirement.csv")
+    generators = [
+        shifts.make_generator(landing, staff, requirements, lambda d: day_plan(d, exceptions))
+    ]
     now = datetime.now(TZ)
-    state, services = tick(path, now, exceptions=exceptions)
+    state, services = tick(path, now, generators, exceptions)
     caught_up = not services and services_this_run(state)[0] > 0
     print(
         json.dumps(

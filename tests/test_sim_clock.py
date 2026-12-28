@@ -222,10 +222,10 @@ def test_week_plan_file_lists_seven_days_with_notes(tmp_path: Path) -> None:
     assert by_date["2019-04-21"]["note"].startswith("Easter Sunday")
 
 
-def test_tick_writes_this_and_next_week_plans(tmp_path: Path) -> None:
+def test_tick_writes_this_and_the_next_two_week_plans(tmp_path: Path) -> None:
     tick.tick(tmp_path / "state.json", LATE, [], EXCEPTIONS)
     plans = sorted(p.name for p in (tmp_path / "weekly_opening").iterdir())
-    assert plans == ["2019-W02.csv", "2019-W03.csv"]
+    assert plans == ["2019-W02.csv", "2019-W03.csv", "2019-W04.csv"]
 
 
 def test_days_before_opening_are_closed_in_the_week_plan() -> None:

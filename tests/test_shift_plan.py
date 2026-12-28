@@ -4,7 +4,7 @@ import csv
 import importlib.util
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,3 +155,114 @@ def test_plan_is_deterministic_and_the_file_is_idempotent(tmp_path: Path) -> Non
     with open(target, encoding="utf-8") as f:
         assert next(csv.reader(f)) == shifts.PLAN_COLUMNS
     assert not list(target.parent.glob("*.tmp"))
+
+
+# --- actual shifts: plan vs what really happened ----------------------------------------------
+
+
+def _actual(day: date, service: str) -> list[dict]:
+    week = _plan(*day.isocalendar()[:2])
+    return shifts.actual_shifts(day, service, week, STAFF)
+
+
+def test_actual_shifts_are_deterministic_per_service() -> None:
+    assert _actual(date(2019, 2, 2), "dinner") == _actual(date(2019, 2, 2), "dinner")
+    assert _actual(date(2019, 2, 2), "dinner") != _actual(date(2019, 2, 2), "lunch")
+
+
+def test_every_planned_person_gets_a_row_with_a_known_status() -> None:
+    day = date(2019, 2, 2)
+    rows = _actual(day, "dinner")
+    planned = [
+        r for r in _plan(2019, 5) if r["sim_date"] == "2019-02-02" and r["service"] == "dinner"
+    ]
+    assert {r["status"] for r in rows} <= {"worked", "sick", "no_show", "replacement", "unfilled"}
+    assert len([r for r in rows if r["status"] != "replacement"]) == len(planned)
+    owner = next(r for r in rows if r["staff_id"] == "ST01")
+    assert owner["status"] == "worked"
+
+
+def test_worked_hours_match_the_times_and_absent_people_have_none() -> None:
+    for service_day in (date(2019, 2, 1), date(2019, 2, 2), date(2019, 2, 3)):
+        for service in ("lunch", "dinner"):
+            for r in _actual(service_day, service):
+                if r["status"] in ("worked", "replacement"):
+                    start = datetime.fromisoformat(r["actual_start"])
+                    end = datetime.fromisoformat(r["actual_end"])
+                    assert abs((end - start).total_seconds() / 3600 - r["worked_hours"]) < 0.01
+                    assert 5.5 <= r["worked_hours"] <= 8.2
+                else:
+                    assert r["worked_hours"] == 0.0 and r["actual_start"] == ""
+
+
+def test_a_replacement_is_on_call_from_the_same_department_and_not_already_working() -> None:
+    found = 0
+    for offset in range(0, 40):
+        day = date(2019, 1, 15) + timedelta(days=offset)
+        if day.weekday() == 0:
+            continue
+        for service in ("lunch", "dinner"):
+            rows = _actual(day, service)
+            working = {
+                r["staff_id"]
+                for r in _plan(*day.isocalendar()[:2])
+                if r["sim_date"] == day.isoformat()
+            }
+            for r in rows:
+                if r["status"] == "replacement":
+                    found += 1
+                    person = BY_ID[r["staff_id"]]
+                    sick = next(x for x in rows if x["staff_id"] == r["replaces_staff_id"])
+                    assert person["contract_type"] == "on_call" and sick["status"] == "sick"
+                    assert person["department"] == r["department"] == sick["department"]
+                    assert r["staff_id"] not in working
+    assert found >= 1, "40 days of shifts at 3% sickness should include a replacement"
+
+
+def test_sickness_rate_is_realistic_over_a_year() -> None:
+    sick = total = 0
+    day = date(2019, 1, 12)
+    for _ in range(60):  # ~60 days is enough for a rough rate
+        day += timedelta(days=1)
+        if day.weekday() == 0:
+            continue
+        for service in ("lunch", "dinner"):
+            for r in _actual(day, service):
+                total += 1
+                sick += r["status"] == "sick"
+    assert 0.01 <= sick / total <= 0.06
+
+
+def test_tick_publishes_plans_and_actual_shifts_end_to_end(tmp_path: Path) -> None:
+    landing = tmp_path / "landing"
+    generator = shifts.make_generator(
+        landing, STAFF, REQUIREMENTS, lambda d: tick.day_plan(d, EXCEPTIONS)
+    )
+    late = datetime(2030, 1, 1, tzinfo=tick.TZ)
+    state = tmp_path / "ops" / "state.json"
+    for _ in range(3):  # Sat lunch, Sat dinner, Sun lunch
+        tick.tick(state, late, [generator], EXCEPTIONS)
+    assert sorted(p.name for p in (landing / "shift_plan").iterdir()) == [
+        "shift_plan_2019-W02.csv", "shift_plan_2019-W03.csv", "shift_plan_2019-W04.csv",
+    ]  # fmt: skip
+    assert sorted(p.name for p in (landing / "shift_actual").iterdir()) == [
+        "2019-01-12_dinner_shift_actual.csv",
+        "2019-01-12_lunch_shift_actual.csv",
+        "2019-01-13_lunch_shift_actual.csv",
+    ]
+    with open(
+        landing / "shift_actual" / "2019-01-12_dinner_shift_actual.csv", encoding="utf-8"
+    ) as f:
+        assert next(csv.reader(f)) == shifts.ACTUAL_COLUMNS
+
+
+def test_a_retry_rewrites_the_same_shift_files(tmp_path: Path) -> None:
+    landing = tmp_path / "landing"
+    generator = shifts.make_generator(
+        landing, STAFF, REQUIREMENTS, lambda d: tick.day_plan(d, EXCEPTIONS)
+    )
+    generator(date(2019, 1, 12), "lunch")
+    target = landing / "shift_actual" / "2019-01-12_lunch_shift_actual.csv"
+    first = target.read_text(encoding="utf-8")
+    generator(date(2019, 1, 12), "lunch")
+    assert target.read_text(encoding="utf-8") == first

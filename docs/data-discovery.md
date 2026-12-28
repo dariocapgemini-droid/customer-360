@@ -48,7 +48,8 @@ before writing generators. Edit freely; decisions go into ADRs / business docs.
 | tip_payout | one staff member's monthly share of the tip pool | month, staff_id, hours_worked, amount | Later (with payroll) |
 | reservation | one booking | reservation_id, created_at, service_date, service, party_size, status (seated/no_show/cancelled), guest_name, phone/email (fake), channel | Now |
 | staff | one employee | staff_id, name, role, contract_type, hourly_rate_sek, start_date | Now (manual file) |
-| shift | one worked shift | staff_id, date, start, end, break_min, role | Now (manual file) |
+| shift_plan | planned shift (published two weeks ahead) | iso_week, sim_date, service, staff_id, role, shift_start, shift_end, planned_hours | Now (manual file, ADR-0012) |
+| shift_actual | worked shift, plan vs actual | sim_date, service, staff_id, status, actual_start, actual_end, worked_hours, replaces_staff_id | Now (manual file, ADR-0012) |
 | review | one review | review_id, platform, posted_at, rating, language, text | Now (few) |
 | ingredient | one purchasable article | ingredient_id, name, category, unit, supplier_id, pack, pack_price_sek, unit_price_sek, edible_yield, vat_rate, allergens, valid_from | Now (manual file) |
 | recipe_line | one ingredient of a dish | item_id, ingredient_id, qty_per_portion | Now (manual file) |

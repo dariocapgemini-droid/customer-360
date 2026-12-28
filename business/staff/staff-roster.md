@@ -50,5 +50,10 @@ Needed per week: kitchen 212 h, floor 212 h, dish 92 h (516 h). Planned: kitchen
 The gap in the kitchen is covered by the head chef and sous chef staying longer.
 Estimated labour cost ≈ 30–35% of net revenue (the usual 30–35% target for restaurants); see `tests/test_staff_data.py`.
 
-`TODO(owner): Who plans shifts, and how far ahead? How are on-call staff called in?`
+## Shift planning (draft, ADR-0012)
+- The owner plans the week and publishes it **two weeks ahead**, by ISO week number. The plan follows the opening days (`business/policies/opening-days-and-holidays.md`).
+- Permanent staff are planned first, on-call staff fill the rest within their availability (`weekends`, `evenings_weekends`). One shift per person per day. Every service has a lead (head chef or sous chef in the kitchen, head waiter on the floor); the owner is on the floor at every dinner.
+- When someone is sick, the owner calls in an on-call person from the same department who is not already working that day.
+- With this team the Friday and Saturday lunches cannot be fully staffed (the gap in the table above). `TODO(owner): hire another cook, allow split shifts (lunch + dinner) or accept the gap?`
+- `TODO(owner): confirm who plans shifts, the 2-week horizon and how on-call staff are called in.`
 `TODO(owner): Terrace waiter in summer (16 seats)? Decide with the permit in April 2019.`
