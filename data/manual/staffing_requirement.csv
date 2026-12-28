@@ -1,0 +1,15 @@
+weekday,service,kitchen,floor,dish,shift_start,shift_end,shift_hours
+Monday,lunch,2,2,1,10:30,16:30,6
+Monday,dinner,3,3,1,15:30,22:30,7
+Tuesday,lunch,2,2,1,09:30,15:30,6
+Tuesday,dinner,3,3,1,15:30,22:30,7
+Wednesday,lunch,2,2,1,09:30,15:30,6
+Wednesday,dinner,3,3,1,15:30,22:30,7
+Thursday,lunch,2,2,1,09:30,15:30,6
+Thursday,dinner,3,3,1,15:30,22:30,7
+Friday,lunch,2,2,1,09:30,15:30,6
+Friday,dinner,4,4,2,15:30,22:30,7
+Saturday,lunch,2,2,1,10:30,16:30,6
+Saturday,dinner,4,4,2,16:00,23:00,7
+Sunday,lunch,2,2,1,10:30,16:30,6
+Sunday,dinner,3,3,1,16:00,23:00,7
