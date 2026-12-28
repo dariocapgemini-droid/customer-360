@@ -15,5 +15,6 @@ PDF/DOCX and ingested as unstructured data (see `docs/adr/0002-…`).
 | [staff/personalhandbok.md](staff/personalhandbok.md) | handbook | sv | draft | HR/agent Q&A (unstructured) |
 | [policies/booking-and-no-show-policy.md](policies/booking-and-no-show-policy.md) | policy | sv+en | draft | booking generator rules, guest emails |
 | [policies/allergen-and-food-safety.md](policies/allergen-and-food-safety.md) | policy | sv | draft | allergen agent, compliance |
+| [policies/payment-and-tips-policy.md](policies/payment-and-tips-policy.md) | policy | sv+en | draft | `receipt_payment`, tips, Z-report generator rules |
 
 Open decisions: `grep -rn "TODO(owner)" business/`

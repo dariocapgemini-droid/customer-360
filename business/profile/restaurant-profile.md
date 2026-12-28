@@ -28,7 +28,7 @@ and a weekday *dagens lunch* for people working nearby. Warm, family-style servi
 | Target volume | ~900 covers/week (≈35% lunch, ≈65% dinner) |
 | Average spend per cover | ≈180 SEK weekday lunch (Tue–Fri; weekend lunch uses the dinner menu and is higher), ≈450 SEK dinner (incl. VAT) |
 | Systems | Certified POS "KassaNova" (fictional), booking tool "BordBokaren" (fictional), Excel for staff & costs |
-| Payment | Card, Swish; no cash? — `TODO(owner): accept cash?` |
+| Payment | Card, Swish and cash; card tips shared by all staff (see `policies/payment-and-tips-policy.md`, ADR-0010) |
 
 ## Owner (persona)
 `TODO(owner): your persona's name and background.` Draft: **Luca Moretti** (fictional), 38, born in Bologna,

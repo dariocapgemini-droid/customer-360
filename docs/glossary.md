@@ -40,3 +40,5 @@
 | ADR | Architecture Decision Record. |
 | Simulated clock | The restaurant's own calendar (starts 2019-01-12). Business dates use it; load timestamps use the real clock. |
 | Scenario | An owner-controlled event on the simulated clock (e.g. lockdown); off by default. |
+| Split bill | One bill paid in several parts (several guests or methods): 1-4 `receipt_payment` rows per receipt. |
+| Tip pool (dricksfördelning) | Card tips shared by all staff by hours worked, paid out monthly. |

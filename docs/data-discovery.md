@@ -40,9 +40,12 @@ before writing generators. Edit freely; decisions go into ADRs / business docs.
 | Entity | Grain | Key fields (draft) | Now (Phase 0) / Later |
 |---|---|---|---|
 | menu_item | one dish/drink version | item_id, name_it, category, menu (lunch/dinner), price_sek, vat_rate, allergens, diet (VG/V/LF), cost_per_portion_sek, valid_from | Now |
-| receipt | one bill | receipt_id, service_date, service (lunch/dinner), table_no, covers, opened_at, closed_at, payment_method, total_gross, total_vat, tip, staff_id | Now |
+| receipt | one bill | receipt_id, receipt_no (sequential), service_date, service (lunch/dinner), table_no, covers, opened_at, closed_at, total_gross, total_vat, staff_id | Now |
+| receipt_payment | one payment of a bill (1-4 per receipt, ADR-0010) | receipt_id, payment_no, method (card/swish/cash), amount, tip_amount (card only), paid_at | Now |
 | receipt_line | one item on a bill | receipt_id, line_no, item_id, qty, unit_price, discount, void_flag | Now |
-| z_report | one business day | business_date, gross_sales, vat_12, vat_25, card, swish, cash, receipts_count, covers | Now |
+| z_report | one business day | business_date, gross_sales, vat_12, vat_25, card, swish, cash, tips_card, cash_expected, cash_counted, cash_difference, receipts_count, covers | Now |
+| reservation_fee | one charged no-show / late-cancel fee | reservation_id, charged_at, amount, reason | Now |
+| tip_payout | one staff member's monthly share of the tip pool | month, staff_id, hours_worked, amount | Later (with payroll) |
 | reservation | one booking | reservation_id, created_at, service_date, service, party_size, status (seated/no_show/cancelled), guest_name, phone/email (fake), channel | Now |
 | staff | one employee | staff_id, name, role, contract_type, hourly_rate_sek, start_date | Now (manual file) |
 | shift | one worked shift | staff_id, date, start, end, break_min, role | Now (manual file) |
@@ -53,7 +56,7 @@ before writing generators. Edit freely; decisions go into ADRs / business docs.
 
 ## 5. Open questions for the owner
 1. POS flavour: do receipts export per service (JSON via "API") and a Z-report per day? **TODO(owner)**
-2. Payment mix: card / Swish / cash share? Tips on card? **TODO(owner)**
+2. Payment mix: decided 2026-12-28 (card 72% / Swish 20% / cash 8%, card tips shared by all staff, split bills 12%, no-show fee), see ADR-0010. Tax questions for tips stay `TODO(owner)`.
 3. Booking share vs walk-ins (lunch vs dinner)? Channels (web, phone, third party)? **TODO(owner)**
 4. Staff: which roles, full/part time, hourly rates? Do you plan shifts in Excel weekly? **TODO(owner)**
 5. Seasonality and events: summer slowdown? July closure? Christmas (julbord)? **TODO(owner)**
