@@ -16,5 +16,6 @@ PDF/DOCX and ingested as unstructured data (see `docs/adr/0002-…`).
 | [policies/booking-and-no-show-policy.md](policies/booking-and-no-show-policy.md) | policy | sv+en | draft | booking generator rules, guest emails |
 | [policies/allergen-and-food-safety.md](policies/allergen-and-food-safety.md) | policy | sv | draft | allergen agent, compliance |
 | [policies/payment-and-tips-policy.md](policies/payment-and-tips-policy.md) | policy | sv+en | draft | `receipt_payment`, tips, Z-report generator rules |
+| [policies/opening-days-and-holidays.md](policies/opening-days-and-holidays.md) | policy | sv+en | draft | `opening_exception.csv`, shift planning, simulated calendar |
 
 Open decisions: `grep -rn "TODO(owner)" business/`

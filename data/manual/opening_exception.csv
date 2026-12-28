@@ -1,0 +1,171 @@
+date,weekday,holiday_sv,holiday_en,kind,decision,open_lunch,open_dinner,demand_factor,weekly_day_off_moved_to,reason
+2019-01-01,Tuesday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2019-01-06,Sunday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2019-04-19,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2019-04-20,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2019-04-21,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2019-04-22,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2019-04-23,dinner only; weekly day off moves
+2019-05-01,Wednesday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2019-05-30,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2019-06-06,Thursday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2019-06-09,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2019-06-21,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2019-06-22,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2019-11-02,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2019-12-24,Tuesday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2019-12-25,Wednesday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2019-12-26,Thursday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2019-12-31,Tuesday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2020-01-01,Wednesday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2020-01-06,Monday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,2020-01-07,"normal hours, a bit quieter"
+2020-04-10,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2020-04-11,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2020-04-12,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2020-04-13,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2020-04-14,dinner only; weekly day off moves
+2020-05-01,Friday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2020-05-21,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2020-05-31,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2020-06-06,Saturday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2020-06-19,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2020-06-20,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2020-10-31,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2020-12-24,Thursday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2020-12-25,Friday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2020-12-26,Saturday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2020-12-31,Thursday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2021-01-01,Friday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2021-01-06,Wednesday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2021-04-02,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2021-04-03,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2021-04-04,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2021-04-05,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2021-04-06,dinner only; weekly day off moves
+2021-05-01,Saturday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2021-05-13,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2021-05-23,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2021-06-06,Sunday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2021-06-25,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2021-06-26,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2021-11-06,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2021-12-24,Friday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2021-12-25,Saturday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2021-12-26,Sunday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2021-12-31,Friday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2022-01-01,Saturday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2022-01-06,Thursday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2022-04-15,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2022-04-16,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2022-04-17,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2022-04-18,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2022-04-19,dinner only; weekly day off moves
+2022-05-01,Sunday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2022-05-26,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2022-06-05,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2022-06-06,Monday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,2022-06-07,normal hours
+2022-06-24,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2022-06-25,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2022-11-05,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2022-12-24,Saturday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2022-12-25,Sunday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2022-12-26,Monday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,2022-12-27,dinner only; guests want to eat out
+2022-12-31,Saturday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2023-01-01,Sunday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2023-01-06,Friday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2023-04-07,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2023-04-08,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2023-04-09,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2023-04-10,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2023-04-11,dinner only; weekly day off moves
+2023-05-01,Monday,Första maj,May Day,public_holiday,open,true,true,1.0,2023-05-02,normal hours
+2023-05-18,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2023-05-28,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2023-06-06,Tuesday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2023-06-23,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2023-06-24,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2023-11-04,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2023-12-24,Sunday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2023-12-25,Monday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2023-12-26,Tuesday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2023-12-31,Sunday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2024-01-01,Monday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2024-01-06,Saturday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2024-03-29,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2024-03-30,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2024-03-31,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2024-04-01,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2024-04-02,dinner only; weekly day off moves
+2024-05-01,Wednesday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2024-05-09,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2024-05-19,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2024-06-06,Thursday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2024-06-21,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2024-06-22,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2024-11-02,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2024-12-24,Tuesday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2024-12-25,Wednesday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2024-12-26,Thursday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2024-12-31,Tuesday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2025-01-01,Wednesday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2025-01-06,Monday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,2025-01-07,"normal hours, a bit quieter"
+2025-04-18,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2025-04-19,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2025-04-20,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2025-04-21,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2025-04-22,dinner only; weekly day off moves
+2025-05-01,Thursday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2025-05-29,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2025-06-06,Friday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2025-06-08,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2025-06-20,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2025-06-21,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2025-11-01,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2025-12-24,Wednesday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2025-12-25,Thursday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2025-12-26,Friday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2025-12-31,Wednesday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2026-01-01,Thursday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2026-01-06,Tuesday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2026-04-03,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2026-04-04,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2026-04-05,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2026-04-06,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2026-04-07,dinner only; weekly day off moves
+2026-05-01,Friday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2026-05-14,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2026-05-24,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2026-06-06,Saturday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2026-06-19,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2026-06-20,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2026-10-31,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2026-12-24,Thursday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2026-12-25,Friday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2026-12-26,Saturday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2026-12-31,Thursday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2027-01-01,Friday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2027-01-06,Wednesday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2027-03-26,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2027-03-27,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2027-03-28,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2027-03-29,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2027-03-30,dinner only; weekly day off moves
+2027-05-01,Saturday,Första maj,May Day,public_holiday,open,true,true,1.0,,normal hours
+2027-05-06,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2027-05-16,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2027-06-06,Sunday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2027-06-25,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2027-06-26,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2027-11-06,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2027-12-24,Friday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2027-12-25,Saturday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2027-12-26,Sunday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2027-12-31,Friday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
+2028-01-01,Saturday,Nyårsdagen,New Year's Day,public_holiday,closed,false,false,0.0,,staff rest after New Year's Eve
+2028-01-06,Thursday,Trettondedag jul,Epiphany,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2028-04-14,Friday,Långfredagen,Good Friday,public_holiday,open,true,true,0.9,,"normal hours, many guests are off work"
+2028-04-15,Saturday,Påskafton,Easter Eve,holiday_eve,open,true,true,1.1,,busy weekend before Easter
+2028-04-16,Sunday,Påskdagen,Easter Sunday,public_holiday,closed,false,false,0.0,,Easter Sunday: family day
+2028-04-17,Monday,Annandag påsk,Easter Monday,public_holiday,special,false,true,0.8,2028-04-18,dinner only; weekly day off moves
+2028-05-01,Monday,Första maj,May Day,public_holiday,open,true,true,1.0,2028-05-02,normal hours
+2028-05-25,Thursday,Kristi himmelsfärdsdag,Ascension Day,public_holiday,open,true,true,1.0,,"normal hours, long weekend"
+2028-06-04,Sunday,Pingstdagen,Whit Sunday,public_holiday,open,true,true,0.9,,"normal hours, a bit quieter"
+2028-06-06,Tuesday,Nationaldagen,National Day,public_holiday,open,true,true,1.0,,normal hours
+2028-06-23,Friday,Midsommarafton,Midsummer Eve,holiday_eve,closed,false,false,0.0,,city empties; staff off
+2028-06-24,Saturday,Midsommardagen,Midsummer Day,public_holiday,closed,false,false,0.0,,city empties; staff off
+2028-11-04,Saturday,Alla helgons dag,All Saints' Day,public_holiday,open,true,true,1.0,,normal hours
+2028-12-24,Sunday,Julafton,Christmas Eve,holiday_eve,closed,false,false,0.0,,family day
+2028-12-25,Monday,Juldagen,Christmas Day,public_holiday,closed,false,false,0.0,,family day
+2028-12-26,Tuesday,Annandag jul,Boxing Day,public_holiday,special,false,true,1.1,,dinner only; guests want to eat out
+2028-12-31,Sunday,Nyårsafton,New Year's Eve,holiday_eve,special,false,true,1.5,,"set menu, dinner only, booking required"
