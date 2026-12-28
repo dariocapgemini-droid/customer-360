@@ -1,0 +1,17 @@
+staff_id,name,role,department,contract_type,hours_per_week,pay_type,rate_sek,start_date
+ST01,Luca Moretti,owner,management,owner,60,none,0,2019-01-12
+ST02,Giulia Ferraro,head_chef,kitchen,permanent,40,monthly,33600,2019-01-12
+ST03,Erik Lindqvist,sous_chef,kitchen,permanent,40,monthly,28800,2019-01-12
+ST04,Amira Haddad,cook,kitchen,permanent,40,hourly,150,2019-01-12
+ST05,Jonas Berg,cook,kitchen,permanent,40,hourly,145,2019-01-12
+ST06,Samuel Okafor,dishwasher,dish,permanent,40,hourly,130,2019-01-12
+ST07,Wilma Sjöberg,dishwasher,dish,on_call,20,hourly,125,2019-01-12
+ST08,Francesca Rizzo,head_waiter,floor,permanent,40,monthly,27200,2019-01-12
+ST09,Oscar Nyström,waiter,floor,permanent,36,hourly,140,2019-01-12
+ST10,Elin Karlsson,waiter,floor,permanent,32,hourly,135,2019-01-12
+ST11,Matteo Conti,bartender,floor,permanent,36,hourly,140,2019-01-12
+ST12,Sara Lund,waiter,floor,on_call,20,hourly,130,2019-01-12
+ST13,Daniele Greco,cook,kitchen,on_call,36,hourly,145,2019-01-12
+ST14,Ida Wallin,waiter,floor,on_call,28,hourly,135,2019-01-12
+ST15,Karim Said,waiter,floor,on_call,20,hourly,130,2019-01-12
+ST16,Nora Eklund,dishwasher,dish,on_call,28,hourly,125,2019-01-12
