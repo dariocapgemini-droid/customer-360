@@ -39,7 +39,7 @@ before writing generators. Edit freely; decisions go into ADRs / business docs.
 ## 4. Candidate entities
 | Entity | Grain | Key fields (draft) | Now (Phase 0) / Later |
 |---|---|---|---|
-| menu_item | one dish/drink version | item_id, name_it, category, menu (lunch/dinner), price_sek, vat_rate, allergens, diet (VG/V/LF), cost_per_portion_sek, valid_from | Now |
+| menu_item | one dish/drink version | item_id, name_it, category, menu (lunch/dinner), price_sek, vat_rate, allergens, diet (VG/V/LF), cost_per_portion_sek (from recipes, ADR-0011), valid_from | Now |
 | receipt | one bill | receipt_id, receipt_no (sequential), service_date, service (lunch/dinner), table_no, covers, opened_at, closed_at, total_gross, total_vat, staff_id | Now |
 | receipt_payment | one payment of a bill (1-4 per receipt, ADR-0010) | receipt_id, payment_no, method (card/swish/cash), amount, tip_amount (card only), paid_at | Now |
 | receipt_line | one item on a bill | receipt_id, line_no, item_id, qty, unit_price, discount, void_flag | Now |
@@ -50,6 +50,10 @@ before writing generators. Edit freely; decisions go into ADRs / business docs.
 | staff | one employee | staff_id, name, role, contract_type, hourly_rate_sek, start_date | Now (manual file) |
 | shift | one worked shift | staff_id, date, start, end, break_min, role | Now (manual file) |
 | review | one review | review_id, platform, posted_at, rating, language, text | Now (few) |
+| ingredient | one purchasable article | ingredient_id, name, category, unit, supplier_id, pack, pack_price_sek, unit_price_sek, edible_yield, vat_rate, allergens, valid_from | Now (manual file) |
+| recipe_line | one ingredient of a dish | item_id, ingredient_id, qty_per_portion | Now (manual file) |
+| waste_log | one waste entry | logged_on, service, ingredient_id or item_id, quantity, unit, reason, staff_id | Now (manual file) |
+| stocktake | monthly stock count | month, ingredient_id, counted_qty, unit | Later (monthly) |
 | supplier | one supplier | supplier_id, name, category, payment_terms, delivery_days | Later (Phase 2) |
 | invoice / invoice_line | one invoice / line | invoice_no, supplier_id, date, lines(qty, unit, price) | Later (Phase 2) |
 | guest | one person across systems | guest_id (resolved) | Later (Phase 5) |

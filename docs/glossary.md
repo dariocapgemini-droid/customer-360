@@ -42,3 +42,6 @@
 | Scenario | An owner-controlled event on the simulated clock (e.g. lockdown); off by default. |
 | Split bill | One bill paid in several parts (several guests or methods): 1-4 `receipt_payment` rows per receipt. |
 | Tip pool (dricksfördelning) | Card tips shared by all staff by hours worked, paid out monthly. |
+| Edible yield | Share of a purchased ingredient that ends up usable after trimming (e.g. vegetables 88%). |
+| Theoretical food cost | Cost from recipes × items sold; compared with the actual cost from purchases and stock counts. |
+| Delivery note (följesedel) | List that comes with a delivery; checked against the order before the invoice is paid. |
