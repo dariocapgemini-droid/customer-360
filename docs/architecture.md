@@ -36,6 +36,10 @@
 - A Databricks Job (serverless, deployed via a Declarative Automation Bundle) runs 4×/day.
 - Each run: read `state.json` → generate one service's exports → write files to `trattoria_landing` → (later) ingest → advance state.
 - The calendar starts on 2019-01-12 (ADR-0007). Business timestamps use the simulated clock; `_ingested_at` uses the real clock (UTC).
+- `state.json` (volume `trattoria_ops.simulator.state`): `next` (date + service), `speed`, `credit` (carried-over fraction of a service),
+  `services_done`, `last_service`. First service: Saturday 2019-01-12 lunch; Mondays are skipped. One run covers `speed × 2 / 4` services.
+- The tick **never simulates the future**: a service runs only after its closing time has passed on the real clock, so the simulation stops by itself when it catches up.
+- Per service the tick writes `service_markers/<date>_<service>.json` (so progress is visible), then (later) the generators, and the state **last**.
 - Runs are **idempotent per simulated service** (file names include `sim_date` + `service`), so a retry never double-counts.
 
 ## Environments
