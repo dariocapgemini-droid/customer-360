@@ -231,3 +231,13 @@ def test_tick_writes_this_and_the_next_two_week_plans(tmp_path: Path) -> None:
 def test_days_before_opening_are_closed_in_the_week_plan() -> None:
     plan = tick.day_plan(date(2019, 1, 11), EXCEPTIONS)
     assert plan.services == [] and plan.reason == "before opening"
+
+
+def test_script_dir_works_when_the_file_is_run_with_exec_and_has_no___file__() -> None:
+    """Serverless jobs run the file as exec(compile(source, filename, 'exec')): no `__file__`."""
+    path = ROOT / "bundle" / "src" / "tick.py"
+    namespace: dict = {"__name__": "not_main"}  # not "__main__": do not run main()
+    exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), namespace)  # noqa: S102
+    assert "__file__" not in namespace
+    assert namespace["_script_dir"]() == path.parent
+    assert (namespace["_script_dir"]() / "shifts.py").exists()
