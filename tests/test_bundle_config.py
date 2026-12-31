@@ -205,3 +205,18 @@ def test_volumes_are_protected_from_destroy() -> None:
     res = _unity_catalog_resources()
     for key, vol in res["volumes"].items():
         assert vol.get("lifecycle", {}).get("prevent_destroy") is True, key
+
+
+def test_every_job_carries_the_project_tags_and_a_serverless_environment_version() -> None:
+    for path in sorted((ROOT / "bundle" / "resources" / "jobs").glob("*.yml")):
+        for key, job in _load(f"bundle/resources/jobs/{path.name}")["resources"]["jobs"].items():
+            tags = job.get("tags", {})
+            assert tags.get("project") == "trattoria_vasastan", key
+            assert tags.get("domain") == key.split("_")[0], f"{key}: domain tag = name prefix"
+            assert {"phase", "managed_by"} <= set(tags), key
+            for env in job["environments"]:
+                spec = env["spec"]
+                assert "client" not in spec, "`client` is deprecated: use environment_version"
+                assert (
+                    spec["environment_version"].isdigit() and int(spec["environment_version"]) >= 6
+                )
