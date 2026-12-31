@@ -42,6 +42,7 @@
 - Per service the tick writes `service_markers/<date>_<service>.json` (so progress is visible), then (later) the generators, and the state **last**.
 - Opening days: Monday is the weekly day off; holidays come from `opening_exception.csv` (landing manual volume): `closed`, `open` or `special` (e.g. dinner only), and a Monday holiday that is open moves the day off. A missing file stops the run on purpose (no guessing).
 - Per tick the opening days of the service's ISO week and of the next week are written to `weekly_opening/<year>-W<ww>.csv` (Swedish week numbers = ISO 8601), so the roster can plan shifts ahead.
+- Shifts (ADR-0012): per tick the generator rewrites `shift_plan/shift_plan_<year>-W<ww>.csv` for this and the next two ISO weeks and writes `shift_actual/<date>_<service>_shift_actual.csv` (both in `trattoria_landing.manual.files`). Inputs read from the same volume: `staff.csv`, `staffing_requirement.csv`, `opening_exception.csv`.
 - Runs are **idempotent per simulated service** (file names include `sim_date` + `service`), so a retry never double-counts.
 
 ## Environments

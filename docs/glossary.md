@@ -45,3 +45,5 @@
 | Edible yield | Share of a purchased ingredient that ends up usable after trimming (e.g. vegetables 88%). |
 | Theoretical food cost | Cost from recipes × items sold; compared with the actual cost from purchases and stock counts. |
 | Delivery note (följesedel) | List that comes with a delivery; checked against the order before the invoice is paid. |
+| ISO week (veckonummer) | Swedish week numbering: weeks start on Monday, week 1 holds the first Thursday of the year; 2019-01-12 is in week 2 |
+| Shift plan (schema) / actual shifts | The owner's plan of who works which service, published two weeks ahead / what really happened (sick, replacement, overtime), ADR-0012 |
