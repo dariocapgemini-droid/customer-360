@@ -9,10 +9,18 @@ resources:
         quartz_cron_expression: "0 0 0,6,12,18 * * ?"
         timezone_id: Europe/Stockholm
         pause_status: PAUSED
+      # Tags (ADR-0004): find everything of this project in a shared workspace.
+      tags:
+        project: trattoria_vasastan
+        domain: sim
+        phase: phase_0
+        managed_by: bundle
+      # Serverless environment version (the old `client` field is deprecated). Version 6 is the newest
+      # one confirmed in the CLI changelog on 2026-12-31 (platform-notes.md).
       environments:
         - environment_key: default
           spec:
-            client: "2"
+            environment_version: "6"
       tasks:
         - task_key: tick
           environment_key: default

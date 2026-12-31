@@ -17,6 +17,7 @@ and are painful to change later. Bundle `mode: development` also prefixes names,
   Tables are singular entities (`receipt`, `receipt_line`, `reservation`).
 - Environments are separated by workspace or catalog, not by name prefixes (revisit when the Azure target exists).
 - A test (`tests/test_bundle_config.py`) enforces the pattern.
+- **Job tags (added 2026-12-31):** every job carries `project: trattoria_vasastan`, `domain` (= the name prefix), `phase` (roadmap phase that created it, e.g. `phase_0`) and `managed_by: bundle`, so the project's jobs are easy to find in a shared workspace (filter on tag `project`). Enforced by a test. Unity Catalog objects cannot be tagged from the bundle (ADR-0006).
 
 ## Consequences
 - Names are predictable and easy to filter; renaming a job's resource key makes the bundle replace it.
