@@ -261,12 +261,16 @@ def tick(
     return new_state, services
 
 
+def _script_dir() -> Path:
+    """Folder of this file. Databricks serverless runs it with exec(compile(...)), so `__file__`
+    does not exist there; the code object still carries the real file name."""
+    return Path(globals().get("__file__") or _script_dir.__code__.co_filename).resolve().parent
+
+
 def main() -> None:
     import sys
 
-    sys.path.insert(
-        0, str(Path(__file__).resolve().parent)
-    )  # shifts.py is deployed next to this file
+    sys.path.insert(0, str(_script_dir()))  # shifts.py is deployed next to this file
     import shifts
 
     path = Path(os.environ.get("SIM_STATE_PATH", DEFAULT_STATE_PATH))
